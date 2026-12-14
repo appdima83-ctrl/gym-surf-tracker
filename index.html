@@ -94,6 +94,12 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .tgt{color:var(--mute);font-size:14px;margin-top:4px;padding:0 4px}
 .hint{margin:10px 0 6px;font-size:14px;padding:10px 12px;border-radius:14px;background:light-dark(rgba(23,164,135,.1),rgba(61,208,174,.1))}
 .hint.up{background:light-dark(rgba(242,115,95,.13),rgba(255,138,118,.14));color:light-dark(#b23e2b,#ffc1b5)}
+.sw{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-radius:18px;background:var(--field);border:1px solid var(--line)}
+.sw .swt{font:700 21px Poppins,sans-serif;font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+.sw .swb{flex:1;min-height:42px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-weight:600;font-size:15px}
+.sw .swr{min-width:46px;min-height:42px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--mute);font-size:17px;padding:0}
+.sw.run .swt{color:var(--coral)}
+.sw.run .swb{background:linear-gradient(135deg,#f7a08f,var(--coral))}
 .set{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 50px;gap:8px;align-items:center;margin-top:8px}
 .set>span{color:var(--mute);font-weight:600;text-align:center}
 .set label{display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:0 12px}
@@ -292,9 +298,10 @@ function advise(e,wk){
 function newDraft(day){
  const wk=week();const rows={};
  for(const e of P[day].ex){const a=advise(e,wk);const s=wk===8?2:e.s;rows[e.id]=Array.from({length:s},()=>({w:a.w===''?'':String(a.w),r:'',d:0}))}
- return{day,rows,fin:0};
+ return{day,rows,fin:0,sw:{}};
 }
 if(!draft||!P[draft.day])draft=newDraft(nextDay());
+if(!draft.sw)draft.sw={};
 
 function header(){const w=week();const p=phase(w);$('#wk').textContent=`${w} из 8`;$('#ph').textContent=p[0];$('#w7').textContent=sessions.filter(s=>+s.id>Date.now()-7*864e5).length+' трен.';renderWeek()}
 function renderWeek(){const now=new Date(),dow=(now.getDay()+6)%7,mon=+new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow),nm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];const v=nm.map((_,i)=>sessions.filter(s=>+s.id>=mon+i*864e5&&+s.id<mon+(i+1)*864e5).reduce((a,s)=>a+Math.max(vol(s),1),0));const mx=Math.max(...v,1);$('#wbars').innerHTML=nm.map((n,i)=>`<div class="wb${v[i]?' on':''}${i===dow?' now':''}"><i style="height:${v[i]?Math.round(18+v[i]/mx*48):10}px"></i><span>${n}</span></div>`).join('')}
@@ -310,6 +317,7 @@ function renderTrain(){
    <h3>${i+1}. ${e.n}</h3>
    <div class="tgt">${rows.length} × ${rng} ${u}${e.note?' ('+e.note+')':''} · отдых ${e.rest} сек${e.ss?' · '+e.ss:''}</div>
    <div class="hint${a.up?' up':''}"></div>
+   <div class="sw" data-sw="${e.id}"><span class="swt">0:00</span><button class="swb">Старт</button><button class="swr" aria-label="Сбросить время упражнения">⟲</button></div>
    ${rows.map((r,j)=>`<div class="set${r.d?' done':''}" data-j="${j}"><span>${j+1}</span>
     ${e.bw&&!e.wl?'<label style="visibility:hidden"><input disabled></label>':`<label><input data-f="w" inputmode="decimal" aria-label="Вес, подход ${j+1}" value=""><em>${e.wl||'кг'}</em></label>`}
     <label><input data-f="r" inputmode="numeric" aria-label="${u}, подход ${j+1}" placeholder="${e.hi}" value=""><em>${u}</em></label>
@@ -320,8 +328,17 @@ function renderTrain(){
  day.ex.forEach(e=>{const card=document.querySelector(`.ex[data-id="${e.id}"]`);card.querySelector('.hint').textContent=advise(e,wk).t;
   (draft.rows[e.id]||[]).forEach((r,j)=>{const s=card.querySelector(`.set[data-j="${j}"]`);const w=s.querySelector('[data-f=w]');if(w)w.value=r.w;s.querySelector('[data-f=r]').value=r.r})});
  $('#fintxt').textContent=day.fin;$('#finchk').checked=!!draft.fin;
- updProg();bindFigs();
+ updSW();updProg();bindFigs();
 }
+function swSec(id){const t=draft.sw[id];if(!t)return 0;return (t.acc||0)+(t.st?(Date.now()-t.st)/1000:0)}
+function fmtT(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+ return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(x).padStart(2,'0')}
+function updSW(){document.querySelectorAll('.sw').forEach(el=>{const id=el.dataset.sw;const t=draft.sw[id]||{};
+ el.classList.toggle('run',!!t.st);el.querySelector('.swt').textContent=fmtT(swSec(id));
+ const b=el.querySelector('.swb');b.textContent=t.st?'Стоп':'Старт';
+ const nm=el.closest('.ex').querySelector('h3').textContent;
+ b.setAttribute('aria-label',(t.st?'Остановить':'Запустить')+' секундомер: '+nm)});}
+setInterval(()=>{for(const k in draft.sw)if(draft.sw[k].st){updSW();return}},500);
 function updProg(){let n=0,d=0;for(const e of P[draft.day].ex)for(const r of draft.rows[e.id]||[]){n++;if(r.d)d++}
  $('#progt').textContent=`${d} / ${n}`;const f=n?d/n:0;$('#ring').style.strokeDashoffset=String(314.16*(1-f));$('#ringt').textContent=Math.round(f*100)+'%'}
 const keep=()=>LS.set('gym.draft',draft);
@@ -330,6 +347,14 @@ $('#exlist').addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)ret
 $('#exlist').addEventListener('click',ev=>{
  const card=ev.target.closest('.ex');if(!card)return;const id=card.dataset.id;const e=ALL.find(x=>x.id===id);
  if(ev.target.closest('.addset')){const rs=draft.rows[id];const l=rs[rs.length-1]||{w:''};rs.push({w:l.w,r:'',d:0});keep();renderTrain();return}
+ const swb=ev.target.closest('.swb');
+ if(swb){const t=draft.sw[id]||(draft.sw[id]={acc:0,st:0});
+  if(t.st){t.acc=(t.acc||0)+(Date.now()-t.st)/1000;t.st=0}else t.st=Date.now();
+  keep();updSW();return}
+ const swr=ev.target.closest('.swr');
+ if(swr){if(!swSec(id)&&!(draft.sw[id]||{}).st)return;
+  if(!confirmTap(swr,'Нажмите ещё раз, чтобы сбросить время'))return;
+  draft.sw[id]={acc:0,st:0};keep();updSW();return}
  const ok=ev.target.closest('.ok');if(!ok)return;
  const set=ok.closest('.set');const r=draft.rows[id][+set.dataset.j];
  if(!r.d&&!r.r){r.r=String(e.hi);set.querySelector('[data-f=r]').value=r.r}
@@ -346,9 +371,11 @@ $('#reset').addEventListener('click',ev=>{if(!confirmTap(ev.target,'Нажмит
 
 $('#save').addEventListener('click',()=>{
  const ex={};let n=0;
- for(const e of P[draft.day].ex){const rs=(draft.rows[e.id]||[]).filter(r=>r.d&&+r.r>0).map(r=>({w:+r.w||0,r:+r.r}));if(rs.length){ex[e.id]=rs;n+=rs.length}}
+ const dur={};
+ for(const e of P[draft.day].ex){const rs=(draft.rows[e.id]||[]).filter(r=>r.d&&+r.r>0).map(r=>({w:+r.w||0,r:+r.r}));if(rs.length){ex[e.id]=rs;n+=rs.length}
+  const t=Math.round(swSec(e.id));if(t>0)dur[e.id]=t}
  if(!n){toast('Отметьте ✓ хотя бы один подход');return}
- const now=Date.now();const s={id:String(now),date:new Date(now).toISOString(),day:draft.day,ex,fin:draft.fin?1:0,pending:1};
+ const now=Date.now();const s={id:String(now),date:new Date(now).toISOString(),day:draft.day,ex,dur,fin:draft.fin?1:0,pending:1};
  sessions.push(s);sortS();LS.set('gym.sessions',sessions);push(s);
  draft=newDraft(nextDay());keep();renderAll();toast(`Сохранено: ${n} подходов. Следующая — ${P[draft.day].t}`);scrollTo(0,0);
 });
@@ -357,14 +384,20 @@ function push(s){if(!col)return;const c={...s};delete c.pending;col.doc(s.id).se
 
 function fmtD(id){return new Date(+id).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})}
 function vol(s){let v=0;for(const k in s.ex)for(const r of s.ex[k])v+=(+r.w||0)*(+r.r||0);return v}
+function exKeys(s){const d=s.dur||{};const has=k=>(s.ex[k]&&s.ex[k].length)||d[k];
+ if(P[s.day])return P[s.day].ex.map(e=>e.id).filter(has);
+ return [...new Set([...Object.keys(s.ex),...Object.keys(d)])].filter(has)}
 function renderHist(){
  const st=$('#stats');const tot=sessions.length;const wkAgo=Date.now()-7*864e5;
  const last7=sessions.filter(s=>+s.id>wkAgo).length;const v=sessions.length?Math.round(vol(sessions[sessions.length-1])):0;
  st.innerHTML=[[tot,'тренировок всего'],[last7,'за 7 дней'],[v.toLocaleString('ru-RU'),'кг тоннаж, последняя']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
  if(!tot){$('#hlist').innerHTML='<p class="empty">Пока пусто. Завершите первую тренировку — она появится здесь.</p>';return}
  $('#hlist').innerHTML=sessions.slice().reverse().map(s=>`<div class="sess" data-id="${String(s.id).replace(/\D/g,'')}"><h3>${P[s.day]?P[s.day].t:'Тренировка'}<span>${fmtD(s.id)}</span></h3><ul>${
-  Object.keys(s.ex).map(k=>{const e=ALL.find(x=>x.id===k);if(!e)return'';return `<li><b>${e.n}</b>: ${s.ex[k].map(r=>(+r.w?fmtW(+r.w)+'×':'')+(+r.r)).join(', ')}</li>`}).join('')
- }${s.fin?'<li>Финиш выполнен ✓</li>':''}</ul><button class="del">Удалить</button></div>`).join('');
+  exKeys(s).map(k=>{const e=ALL.find(x=>x.id===k);if(!e)return'';
+   const rs=s.ex[k]||[];const tm=s.dur&&s.dur[k]?fmtT(s.dur[k])+' под нагрузкой':'';
+   const sets=rs.map(r=>(+r.w?fmtW(+r.w)+'×':'')+(+r.r)).join(', ');
+   return `<li><b>${e.n}</b>: ${sets?sets+(tm?' · '+tm:''):tm}</li>`}).join('')
+ }${s.dur&&Object.keys(s.dur).length?`<li>Всего под нагрузкой: ${fmtT(Object.values(s.dur).reduce((a,b)=>a+(+b||0),0))}</li>`:''}${s.fin?'<li>Финиш выполнен ✓</li>':''}</ul><button class="del">Удалить</button></div>`).join('');
 }
 $('#hlist').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(!b)return;if(!confirmTap(b,'Нажмите ещё раз, чтобы удалить тренировку'))return;
  const id=b.closest('.sess').dataset.id;sessions=sessions.filter(s=>String(s.id)!==id);LS.set('gym.sessions',sessions);if(col)col.doc(id).delete().catch(()=>{});renderAll()});

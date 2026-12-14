@@ -8,14 +8,16 @@
     "ex": {
       "legpress": [{"w": 80, "r": 10}, {"w": 80, "r": 10}, {"w": 80, "r": 9}],
       "plank": [{"w": 0, "r": 40}]
-    }
+    },
+    "dur": {"legpress": 214, "plank": 120}
   },
   "fields": {
     "id": "string, timestamp in ms",
     "date": "ISO time of saving",
     "day": "\"A\" or \"B\"",
     "fin": "1 if the finisher was done",
-    "ex": "map exerciseId -> list of sets {w: weight kg, r: reps or seconds}"
+    "ex": "map exerciseId -> list of sets {w: weight kg, r: reps or seconds}",
+    "dur": "map exerciseId -> seconds under load from the per-exercise stopwatch; key missing if it was never started"
   },
   "exerciseIds": {
     "A": ["legpress","bench","latpd","rdl","ohp","facepull","plank"],
