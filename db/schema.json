@@ -1,0 +1,25 @@
+{
+  "description": "One document per finished workout. Document id = save time in ms.",
+  "example": {
+    "id": "1765723800000",
+    "date": "2026-12-14T16:10:00.000Z",
+    "day": "A",
+    "fin": 1,
+    "ex": {
+      "legpress": [{"w": 80, "r": 10}, {"w": 80, "r": 10}, {"w": 80, "r": 9}],
+      "plank": [{"w": 0, "r": 40}]
+    }
+  },
+  "fields": {
+    "id": "string, timestamp in ms",
+    "date": "ISO time of saving",
+    "day": "\"A\" or \"B\"",
+    "fin": "1 if the finisher was done",
+    "ex": "map exerciseId -> list of sets {w: weight kg, r: reps or seconds}"
+  },
+  "exerciseIds": {
+    "A": ["legpress","bench","latpd","rdl","ohp","facepull","plank"],
+    "B": ["goblet","crow","incl","pullup","lunge","curl","tri","pallof"]
+  },
+  "localStorageKeys": ["gym.sessions", "gym.draft", "gym.sel"]
+}

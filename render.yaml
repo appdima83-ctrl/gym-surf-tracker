@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: gym-surf-tracker
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

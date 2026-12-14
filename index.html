@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Зал и сёрф</title>
+<meta name="claude:search" content="Персональный дневник тренировок в зале в мягком стеклянном стиле: мятно-персиковый градиент, кольцо прогресса дня, недельная активность и анимированные фигурки над каждым упражнением. Две тренировки на всё тело (А и Б) с весами, повторами, таймером отдыха и подсказками, когда прибавлять вес. Есть история, график прогресса и памятка; похоже на фитнес-трекер в духе glassmorphism; светлая палитра в любой теме.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:light-dark(#1c2b2a,#eaf4f1);--mute:light-dark(#71817e,#9fb5b0);--teal:light-dark(#17a487,#3dd0ae);--teal2:light-dark(#0e8a71,#27b493);--coral:light-dark(#f2735f,#ff8a76);--glass:light-dark(rgba(255,255,255,.62),rgba(24,44,44,.62));--gb:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.09));--line:light-dark(rgba(28,43,42,.08),rgba(255,255,255,.08));--field:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.06));--g1:light-dark(#bfe7dc,#0d2a29);--g2:light-dark(#eef1e8,#152423);--g3:light-dark(#f8d6c6,#2b1d1a);--sh:0 12px 32px light-dark(rgba(43,110,98,.14),rgba(0,0,0,.4))}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--g2)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(150deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%) fixed;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:0 16px;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hello{display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 0 14px}
+.hello h1{font-size:clamp(28px,7vw,38px)}
+.hello p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.bell{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.bell svg{width:22px;height:22px;stroke:var(--teal2);fill:none;stroke-width:2}
+.today{padding:18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}
+.today h2{font-size:16px;grid-column:1/-1;margin-bottom:-4px}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .bg{stroke:light-dark(rgba(23,164,135,.13),rgba(61,208,174,.15))}
+.ring .fg{stroke:url(#rg);transition:stroke-dashoffset .5s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px Poppins,sans-serif}
+.kv{list-style:none;margin:0;padding:0;font-size:14px}
+.kv li{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.kv li span{color:var(--mute);display:flex;align-items:center;gap:8px}
+.kv li span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--teal))}
+.kv b{font-weight:600;text-align:right}
+#sync{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-6px}
+.weekc{padding:16px 18px;margin-top:14px}
+.weekc h2{font-size:16px}
+.wbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:96px;align-items:end;margin-top:12px}
+.wb{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wb i{width:10px;border-radius:8px;background:light-dark(rgba(28,43,42,.1),rgba(255,255,255,.1));min-height:10px}
+.wb.on i{background:linear-gradient(180deg,var(--teal),var(--teal2))}
+.wb span{font-size:12px;color:var(--mute);width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.wb.now span{background:var(--teal);color:#fff;font-weight:600}
+</style>
+<header class="wrap">
+ <div class="hello">
+  <div><h1>Привет, Дима</h1><p>Готовы к тренировке?</p></div>
+  <span class="bell glass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+ </div>
+ <section class="today glass" aria-label="Прогресс">
+  <h2>Сегодня</h2>
+  <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3dd0ae"/><stop offset="1" stop-color="#0e8a71"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="ringt">0%</b></div>
+  <ul class="kv">
+   <li><span>Подходы</span><b id="progt">0 / 0</b></li>
+   <li style="--c:var(--coral)"><span>Неделя</span><b id="wk">1 из 8</b></li>
+   <li style="--c:#e9b44c"><span>Фаза</span><b id="ph">Подбор весов</b></li>
+   <li style="--c:#8f9cf0"><span>За 7 дней</span><b id="w7">0 трен.</b></li>
+  </ul>
+  <div id="sync">Данные сохраняются на этом устройстве</div>
+ </section>
+ <section class="weekc glass" aria-label="Активность за неделю">
+  <h2>Активность за неделю</h2>
+  <div class="wbars" id="wbars"></div>
+ </section>
+</header>
+
+<style>
+.view{display:none;padding-top:20px}.view.on{display:block}
+.sec{font-size:18px;margin:4px 0 12px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips button{min-height:52px;background:var(--glass);border:1px solid var(--gb);border-radius:999px;padding:0 18px;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(23,164,135,.35)}
+.chips small{font-weight:400;opacity:.8;margin-left:6px}@media(max-width:480px){.chips small{display:none}}
+.warm{margin:14px 0;padding:14px 16px;font-size:15px;border-radius:20px}
+.warm b{color:var(--coral)}
+.ex{padding:12px 12px 14px;margin:14px 0}
+.fig{display:block;width:100%;max-height:230px;aspect-ratio:4/3;margin:0 0 12px;border-radius:20px;background:linear-gradient(160deg,light-dark(#d4efe7,#14393a) 0%,light-dark(#f5f3ec,#1a2b2a) 60%,light-dark(#fbe3d6,#2e211d) 100%);--fig:light-dark(#21423c,#eaf4f1);--fig2:light-dark(#8fb3ab,#5c837b);--eq:light-dark(#a6bdb7,#4e6e68)}
+.fig line{stroke-linecap:round}
+.fig .b{stroke:var(--fig);stroke-width:6}.fig .t{stroke:var(--fig);stroke-width:8.5}.fig .bk{stroke:var(--fig2);stroke-width:5.5}
+.fig .eq{stroke:var(--eq);stroke-width:2.6}.fig .eqw{stroke:var(--eq);stroke-width:4.5}.fig .cb{stroke:var(--eq);stroke-width:1.2}
+.fig .eqf{fill:var(--eq)}.fig .w{fill:var(--coral)}.fig .hd{fill:var(--fig)}.fig .gr{stroke:light-dark(rgba(33,66,60,.12),rgba(255,255,255,.1));stroke-width:2}
+.ex h3{font-size:18px;padding:0 4px}
+.tgt{color:var(--mute);font-size:14px;margin-top:4px;padding:0 4px}
+.hint{margin:10px 0 6px;font-size:14px;padding:10px 12px;border-radius:14px;background:light-dark(rgba(23,164,135,.1),rgba(61,208,174,.1))}
+.hint.up{background:light-dark(rgba(242,115,95,.13),rgba(255,138,118,.14));color:light-dark(#b23e2b,#ffc1b5)}
+.set{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 50px;gap:8px;align-items:center;margin-top:8px}
+.set>span{color:var(--mute);font-weight:600;text-align:center}
+.set label{display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.set input{width:100%;border:0;background:transparent;font-size:17px;padding:10px 0;outline:none}
+.set label em{font-style:normal;font-size:13px;color:var(--mute)}
+.ok{background:var(--field);border:1px solid var(--line);font-size:19px;padding:0;border-radius:14px;color:var(--teal2)}
+.set.done .ok{background:linear-gradient(135deg,var(--teal),var(--teal2));border-color:transparent;color:#fff}
+.set.done label{opacity:.65}
+.exf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;padding:0 4px}
+.exf a{color:var(--teal2);font-weight:600;text-decoration:none}
+.fin{display:flex;gap:12px;align-items:center;padding:14px 16px;margin:14px 0;border-radius:20px}
+.fin input{width:24px;height:24px;accent-color:var(--teal)}
+.go{width:100%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font:600 17px Poppins,sans-serif;min-height:58px;margin:6px 0;border-radius:999px;box-shadow:0 10px 24px rgba(23,164,135,.35)}
+.ghost{color:var(--mute);width:100%;font-size:14px}
+.del{color:var(--coral);font-size:14px;padding:0;min-height:36px}
+</style>
+<main>
+<section class="view on" id="v-train"><div class="wrap">
+ <h2 class="sec">Тренировки</h2>
+ <div class="chips" id="daysw">
+  <button data-d="A" aria-pressed="true">Тренировка А<small>жимы, ноги</small></button>
+  <button data-d="B" aria-pressed="false">Тренировка Б<small>тяги, кор</small></button>
+ </div>
+ <div class="warm glass"><b>Разминка 8–10 мин.</b> 5 мин гребной тренажёр или велосипед, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.</div>
+ <div id="exlist"></div>
+ <label class="fin glass"><input type="checkbox" id="finchk"><span id="fintxt"></span></label>
+ <button class="go" id="save">Завершить и сохранить</button>
+ <button class="ghost" id="reset">Очистить незаконченную тренировку</button>
+</div></section>
+
+<style>
+.sess{padding:16px;margin:12px 0}
+.sess h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sess h3 span{color:var(--mute);font:500 14px Inter,sans-serif}
+.sess ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.sess li{padding:5px 0;border-top:1px solid var(--line)}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.stats div{padding:14px;border-radius:22px}
+.stats b{display:block;font:700 26px Poppins,sans-serif;color:var(--teal2)}
+.stats small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+</style>
+<section class="view" id="v-hist"><div class="wrap">
+ <h2 class="sec">История</h2>
+ <div class="stats" id="stats"></div>
+ <div id="hlist"></div>
+</div></section>
+
+<style>
+select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px solid var(--gb);background:var(--glass);padding:0 14px}
+.bars{margin-top:14px;padding:16px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar>div{background:light-dark(rgba(28,43,42,.07),rgba(255,255,255,.07));border-radius:10px;overflow:hidden}
+.bar i{display:block;background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;font-style:normal;font-weight:600;padding:6px 10px;white-space:nowrap;border-radius:10px;min-width:fit-content}
+.bar.best i{background:linear-gradient(90deg,#f7a08f,var(--coral))}
+.pnote{color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+<section class="view" id="v-prog"><div class="wrap">
+ <h2 class="sec">Прогресс</h2>
+ <label for="exsel" class="pnote" style="display:block;margin:0 0 6px">Упражнение</label>
+ <select id="exsel"></select>
+ <div class="bars glass" id="bars"></div>
+ <p class="pnote">Лучший рабочий вес (или повторы и секунды для упражнений без веса) в каждой тренировке. Коралловым отмечен рекорд.</p>
+</div></section>
+
+<style>
+.rules h2.sub{font-size:17px;margin:20px 0 8px}
+.rules ul{padding-left:20px;margin:0}
+.rules li{margin:6px 0}
+.box{padding:16px 18px;border-radius:22px}
+.alert{border-left:5px solid var(--coral)}
+.alert h2{color:var(--coral);font-size:17px;margin-bottom:6px}
+.steps{display:grid;gap:8px}
+.steps div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:18px}
+.steps b{color:var(--teal2)}
+</style>
+<section class="view rules" id="v-rules"><div class="wrap">
+ <h2 class="sec">Памятка</h2>
+ <div class="box glass alert">
+  <h2>Почка: обязательно</h2>
+  <ul>
+   <li>Покажите программу нефрологу и согласуйте норму белка.</li>
+   <li>Креатин, протеин и предтренировочные комплексы принимайте только с одобрения врача.</li>
+   <li>От крепатуры не пейте ибупрофен и другие НПВС.</li>
+   <li>Пейте воду до, во время и после тренировки. В жару пейте больше.</li>
+   <li>Если появятся отёки, моча станет тёмной или поднимется давление, прекратите тренировки и идите к врачу.</li>
+  </ul>
+ </div>
+ <h2 class="sub">8 недель</h2>
+ <div class="steps">
+  <div class="glass"><b>Нед. 1–2</b><span>Подбор весов, 3 повтора в запасе</span></div>
+  <div class="glass"><b>Нед. 3–7</b><span>Почти до отказа, 1–2 повтора в запасе. Сделали верх диапазона во всех подходах — +2,5–5% веса</span></div>
+  <div class="glass"><b>Нед. 8</b><span>Разгрузка: те же веса, по 2 подхода</span></div>
+ </div>
+ <h2 class="sub">Неделя</h2>
+ <div class="box glass"><ul>
+  <li>Тренировка А, например, во вторник, Б — в пятницу, сёрф на выходных.</li>
+  <li>Накануне сёрфа ноги тяжело не нагружайте.</li>
+  <li>Отдых: 90–120 сек в базовых упражнениях, 60 сек в остальных.</li>
+  <li>Не задерживайте дыхание, выдыхайте на подъёме веса.</li>
+ </ul></div>
+ <h2 class="sub">Рельеф и питание</h2>
+ <div class="box glass"><ul>
+  <li>Ешьте примерно на 300–400 ккал меньше расхода. Цель — минус 0,3–0,5 кг в неделю.</li>
+  <li>Проходите 8–10 тысяч шагов в день.</li>
+  <li>Три приёма пищи: белок в согласованной с врачом норме, овощи и умеренно крупы.</li>
+  <li>Сладкие напитки и алкоголь лучше убрать.</li>
+ </ul></div>
+</div></section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));z-index:5;pointer-events:none}
+.dock>*{pointer-events:auto;max-width:696px;margin:0 auto}
+#timer{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:22px;margin-bottom:8px;position:relative;overflow:hidden}
+#tbar{position:absolute;left:0;bottom:0;height:3px;background:var(--coral);width:0;transition:width 1s linear}
+#tclock{font:700 24px Poppins,sans-serif;min-width:62px;font-variant-numeric:tabular-nums}
+#tclock.end{color:var(--coral)}
+#tlbl{font-size:12px;color:var(--mute);margin-right:auto;line-height:1.2;max-width:110px}
+#timer button{background:var(--field);border:1px solid var(--line);padding:0 8px;min-width:44px;font-size:14px;font-weight:600;border-radius:14px}
+nav.bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;border-radius:26px}
+nav.bn button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);min-height:54px;padding:4px 0;border-radius:20px}
+nav.bn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bn button[aria-selected=true]{color:var(--teal2);background:light-dark(rgba(23,164,135,.1),rgba(61,208,174,.12));font-weight:600}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--g2);padding:10px 18px;border-radius:999px;font-weight:600;display:none;z-index:9;max-width:90vw;box-shadow:var(--sh)}
+@media(max-width:560px){#tlbl{display:none}#tclock{margin-right:auto}}
+</style>
+<div class="dock">
+ <div id="timer" class="glass">
+  <div id="tbar"></div>
+  <span id="tclock">0:00</span><span id="tlbl">Таймер отдыха</span>
+  <button data-t="60">1:00</button><button data-t="90">1:30</button><button data-t="120">2:00</button>
+  <button id="tplus">+15</button><button id="tstop" aria-label="Остановить таймер">✕</button>
+ </div>
+ <nav class="bn glass" role="tablist">
+  <button role="tab" data-v="train" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Тренировка</button>
+  <button role="tab" data-v="hist" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>История</button>
+  <button role="tab" data-v="prog" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Прогресс</button>
+  <button role="tab" data-v="rules" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Памятка</button>
+ </nav>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const P={
+ A:{t:'Тренировка А',fin:'Финиш: 8 мин интервалов на велосипеде (30 сек быстро / 60 сек спокойно)',ex:[
+  {id:'legpress',n:'Жим ногами в тренажёре',s:3,lo:8,hi:10,rest:120,q:'leg press proper form'},
+  {id:'bench',n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:120,q:'bench press proper form'},
+  {id:'latpd',n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:90,q:'lat pulldown proper form'},
+  {id:'rdl',n:'Румынская тяга с гантелями',s:3,lo:10,hi:10,rest:90,q:'dumbbell romanian deadlift form'},
+  {id:'ohp',n:'Жим гантелей сидя вверх',s:3,lo:10,hi:10,rest:90,q:'seated dumbbell shoulder press form'},
+  {id:'facepull',n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:45,q:'cable face pull form',ss:'Суперсет с планкой'},
+  {id:'plank',n:'Планка',s:3,lo:40,hi:40,rest:60,u:'сек',bw:1,q:'plank proper form'}]},
+ B:{t:'Тренировка Б',fin:'Финиш: поп-апы с пола как на доске, 3×8',ex:[
+  {id:'goblet',n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:10,rest:120,q:'goblet squat form'},
+  {id:'crow',n:'Тяга нижнего блока сидя',s:3,lo:10,hi:12,rest:90,q:'seated cable row form'},
+  {id:'incl',n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:90,q:'incline dumbbell press form'},
+  {id:'pullup',n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:120,bw:1,wl:'доп. кг',q:'pull up proper form'},
+  {id:'lunge',n:'Выпады с гантелями в ходьбе',s:3,lo:10,hi:10,rest:90,q:'dumbbell walking lunge form',note:'повторы на каждую ногу'},
+  {id:'curl',n:'Сгибания на бицепс',s:3,lo:12,hi:12,rest:30,q:'dumbbell bicep curl form',ss:'Суперсет с трицепсом'},
+  {id:'tri',n:'Разгибания на трицепс в блоке',s:3,lo:12,hi:12,rest:60,q:'triceps pushdown form'},
+  {id:'pallof',n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:60,q:'pallof press form',note:'повторы на каждую сторону'}]}
+};
+const ALL=[...P.A.ex,...P.B.ex];
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let sessions=LS.get('gym.sessions',[]);
+let draft=LS.get('gym.draft',null);
+let col=null;
+const sortS=()=>sessions.sort((a,b)=>+a.id-+b.id);
+sortS();
+
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)}
+function week(){if(!sessions.length)return 1;const d=Math.floor((Date.now()-+sessions[0].id)/864e5);return Math.floor(d/7)%8+1}
+function phase(w){return w<=2?['Подбор весов','3 повтора в запасе']:w<8?['Прогресс','1–2 повтора в запасе']:['Разгрузка','те же веса, по 2 подхода']}
+function nextDay(){const l=sessions[sessions.length-1];return l&&l.day==='A'?'B':'A'}
+function lastOf(id){for(let i=sessions.length-1;i>=0;i--){const r=sessions[i].ex&&sessions[i].ex[id];if(r&&r.length)return r}return null}
+const r25=x=>Math.round(x/2.5)*2.5;
+const fmtW=w=>String(Math.round(w*10)/10).replace('.',',');
+
+function advise(e,wk){
+ const L=lastOf(e.id);const u=e.u||'повт';
+ if(!L)return{t:wk<=2?'Первый раз: подберите вес, чтобы оставалось 3 повтора в запасе':'Нет записей — подберите рабочий вес',w:''};
+ const w=Math.max(...L.map(r=>+r.w||0));
+ const prev=L.map(r=>(+r.w?fmtW(+r.w)+'×':'')+r.r).join(', ');
+ if(wk===8)return{t:`Прошлый раз: ${prev}. Разгрузка: тот же вес, 2 подхода`,w:w||''};
+ const all=L.length>=e.s&&L.every(r=>+r.r>=e.hi);
+ if(!all)return{t:`Прошлый раз: ${prev}. Держите вес, добейте до ${e.hi} ${u}`,w:w||''};
+ if(e.u==='сек')return{t:`Прошлый раз: ${prev}. Всё выполнено — добавьте 10 сек`,w:'',up:1};
+ if(!w)return{t:`Прошлый раз: ${prev}. Всё выполнено — добавьте повтор или небольшой вес`,w:'',up:1};
+ let nw=r25(w*1.04);if(nw<=w)nw=w+2.5;
+ return{t:`Прошлый раз: ${prev}. Все повторы сделаны — берите ${fmtW(nw)} кг`,w:nw,up:1};
+}
+
+function newDraft(day){
+ const wk=week();const rows={};
+ for(const e of P[day].ex){const a=advise(e,wk);const s=wk===8?2:e.s;rows[e.id]=Array.from({length:s},()=>({w:a.w===''?'':String(a.w),r:'',d:0}))}
+ return{day,rows,fin:0};
+}
+if(!draft||!P[draft.day])draft=newDraft(nextDay());
+
+function header(){const w=week();const p=phase(w);$('#wk').textContent=`${w} из 8`;$('#ph').textContent=p[0];$('#w7').textContent=sessions.filter(s=>+s.id>Date.now()-7*864e5).length+' трен.';renderWeek()}
+function renderWeek(){const now=new Date(),dow=(now.getDay()+6)%7,mon=+new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow),nm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];const v=nm.map((_,i)=>sessions.filter(s=>+s.id>=mon+i*864e5&&+s.id<mon+(i+1)*864e5).reduce((a,s)=>a+Math.max(vol(s),1),0));const mx=Math.max(...v,1);$('#wbars').innerHTML=nm.map((n,i)=>`<div class="wb${v[i]?' on':''}${i===dow?' now':''}"><i style="height:${v[i]?Math.round(18+v[i]/mx*48):10}px"></i><span>${n}</span></div>`).join('')}
+
+function renderTrain(){
+ document.querySelectorAll('#daysw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===draft.day));
+ const wk=week();const day=P[draft.day];
+ $('#exlist').innerHTML=day.ex.map((e,i)=>{
+  const a=advise(e,wk);const rows=draft.rows[e.id]||[];const u=e.u||'повт';
+  const rng=e.lo===e.hi?e.hi:e.lo+'–'+e.hi;
+  return `<article class="ex glass" data-id="${e.id}">
+   <svg class="fig" viewBox="0 -6 120 92" data-f="${e.id}" role="img" aria-label="Анимация техники: ${e.n}"><g></g></svg>
+   <h3>${i+1}. ${e.n}</h3>
+   <div class="tgt">${rows.length} × ${rng} ${u}${e.note?' ('+e.note+')':''} · отдых ${e.rest} сек${e.ss?' · '+e.ss:''}</div>
+   <div class="hint${a.up?' up':''}"></div>
+   ${rows.map((r,j)=>`<div class="set${r.d?' done':''}" data-j="${j}"><span>${j+1}</span>
+    ${e.bw&&!e.wl?'<label style="visibility:hidden"><input disabled></label>':`<label><input data-f="w" inputmode="decimal" aria-label="Вес, подход ${j+1}" value=""><em>${e.wl||'кг'}</em></label>`}
+    <label><input data-f="r" inputmode="numeric" aria-label="${u}, подход ${j+1}" placeholder="${e.hi}" value=""><em>${u}</em></label>
+    <button class="ok" aria-label="Подход ${j+1} выполнен">✓</button></div>`).join('')}
+   <div class="exf"><button class="del addset" style="color:var(--sea)">+ подход</button><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}" target="_blank" rel="noopener">Техника на видео ↗</a></div>
+  </article>`}).join('');
+ // fill values safely
+ day.ex.forEach(e=>{const card=document.querySelector(`.ex[data-id="${e.id}"]`);card.querySelector('.hint').textContent=advise(e,wk).t;
+  (draft.rows[e.id]||[]).forEach((r,j)=>{const s=card.querySelector(`.set[data-j="${j}"]`);const w=s.querySelector('[data-f=w]');if(w)w.value=r.w;s.querySelector('[data-f=r]').value=r.r})});
+ $('#fintxt').textContent=day.fin;$('#finchk').checked=!!draft.fin;
+ updProg();bindFigs();
+}
+function updProg(){let n=0,d=0;for(const e of P[draft.day].ex)for(const r of draft.rows[e.id]||[]){n++;if(r.d)d++}
+ $('#progt').textContent=`${d} / ${n}`;const f=n?d/n:0;$('#ring').style.strokeDashoffset=String(314.16*(1-f));$('#ringt').textContent=Math.round(f*100)+'%'}
+const keep=()=>LS.set('gym.draft',draft);
+
+$('#exlist').addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const id=ev.target.closest('.ex').dataset.id;const j=+ev.target.closest('.set').dataset.j;draft.rows[id][j][f]=ev.target.value.replace(',','.');keep()});
+$('#exlist').addEventListener('click',ev=>{
+ const card=ev.target.closest('.ex');if(!card)return;const id=card.dataset.id;const e=ALL.find(x=>x.id===id);
+ if(ev.target.closest('.addset')){const rs=draft.rows[id];const l=rs[rs.length-1]||{w:''};rs.push({w:l.w,r:'',d:0});keep();renderTrain();return}
+ const ok=ev.target.closest('.ok');if(!ok)return;
+ const set=ok.closest('.set');const r=draft.rows[id][+set.dataset.j];
+ if(!r.d&&!r.r){r.r=String(e.hi);set.querySelector('[data-f=r]').value=r.r}
+ r.d=r.d?0:1;set.classList.toggle('done',!!r.d);keep();updProg();
+ if(r.d){unlockAudio();startTimer(e.rest,e.n)}
+});
+$('#finchk').addEventListener('change',ev=>{draft.fin=ev.target.checked?1:0;keep()});
+$('#daysw').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.dataset.d===draft.day)return;
+ const any=Object.values(draft.rows).some(rs=>rs.some(r=>r.d));
+ if(any&&!confirmTap(b,'Нажмите ещё раз: незаконченная тренировка сбросится'))return;
+ draft=newDraft(b.dataset.d);keep();renderTrain()});
+function confirmTap(el,msg){if(el.dataset.arm){delete el.dataset.arm;return true}el.dataset.arm=1;toast(msg);setTimeout(()=>delete el.dataset.arm,3000);return false}
+$('#reset').addEventListener('click',ev=>{if(!confirmTap(ev.target,'Нажмите ещё раз, чтобы очистить'))return;draft=newDraft(draft.day);keep();renderTrain()});
+
+$('#save').addEventListener('click',()=>{
+ const ex={};let n=0;
+ for(const e of P[draft.day].ex){const rs=(draft.rows[e.id]||[]).filter(r=>r.d&&+r.r>0).map(r=>({w:+r.w||0,r:+r.r}));if(rs.length){ex[e.id]=rs;n+=rs.length}}
+ if(!n){toast('Отметьте ✓ хотя бы один подход');return}
+ const now=Date.now();const s={id:String(now),date:new Date(now).toISOString(),day:draft.day,ex,fin:draft.fin?1:0,pending:1};
+ sessions.push(s);sortS();LS.set('gym.sessions',sessions);push(s);
+ draft=newDraft(nextDay());keep();renderAll();toast(`Сохранено: ${n} подходов. Следующая — ${P[draft.day].t}`);scrollTo(0,0);
+});
+
+function push(s){if(!col)return;const c={...s};delete c.pending;col.doc(s.id).set(c).then(()=>{delete s.pending;LS.set('gym.sessions',sessions)}).catch(()=>{})}
+
+function fmtD(id){return new Date(+id).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})}
+function vol(s){let v=0;for(const k in s.ex)for(const r of s.ex[k])v+=(+r.w||0)*(+r.r||0);return v}
+function renderHist(){
+ const st=$('#stats');const tot=sessions.length;const wkAgo=Date.now()-7*864e5;
+ const last7=sessions.filter(s=>+s.id>wkAgo).length;const v=sessions.length?Math.round(vol(sessions[sessions.length-1])):0;
+ st.innerHTML=[[tot,'тренировок всего'],[last7,'за 7 дней'],[v.toLocaleString('ru-RU'),'кг тоннаж, последняя']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
+ if(!tot){$('#hlist').innerHTML='<p class="empty">Пока пусто. Завершите первую тренировку — она появится здесь.</p>';return}
+ $('#hlist').innerHTML=sessions.slice().reverse().map(s=>`<div class="sess" data-id="${String(s.id).replace(/\D/g,'')}"><h3>${P[s.day]?P[s.day].t:'Тренировка'}<span>${fmtD(s.id)}</span></h3><ul>${
+  Object.keys(s.ex).map(k=>{const e=ALL.find(x=>x.id===k);if(!e)return'';return `<li><b>${e.n}</b>: ${s.ex[k].map(r=>(+r.w?fmtW(+r.w)+'×':'')+(+r.r)).join(', ')}</li>`}).join('')
+ }${s.fin?'<li>Финиш выполнен ✓</li>':''}</ul><button class="del">Удалить</button></div>`).join('');
+}
+$('#hlist').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(!b)return;if(!confirmTap(b,'Нажмите ещё раз, чтобы удалить тренировку'))return;
+ const id=b.closest('.sess').dataset.id;sessions=sessions.filter(s=>String(s.id)!==id);LS.set('gym.sessions',sessions);if(col)col.doc(id).delete().catch(()=>{});renderAll()});
+
+$('#exsel').innerHTML=['A','B'].map(d=>`<optgroup label="${P[d].t}">${P[d].ex.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`).join('');
+$('#exsel').value=LS.get('gym.sel','legpress');
+$('#exsel').addEventListener('change',ev=>{LS.set('gym.sel',ev.target.value);renderProg()});
+function renderProg(){
+ const id=$('#exsel').value;const e=ALL.find(x=>x.id===id);
+ const pts=sessions.filter(s=>s.ex&&s.ex[id]).map(s=>{const rs=s.ex[id];const w=Math.max(...rs.map(r=>+r.w||0));const r=Math.max(...rs.map(r=>+r.r||0));return{id:s.id,v:w||r,lab:w?fmtW(w)+' кг':r+' '+(e.u||'повт')}}).slice(-12);
+ if(!pts.length){$('#bars').innerHTML='<p class="empty">Записей по этому упражнению пока нет.</p>';return}
+ const mx=Math.max(...pts.map(p=>p.v))||1;
+ $('#bars').innerHTML=pts.map(p=>`<div class="bar${p.v===mx?' best':''}"><span>${new Date(+p.id).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span><div><i style="width:${Math.max(18,p.v/mx*100)}%">${p.lab}</i></div></div>`).join('');
+}
+
+document.querySelector('nav.bn').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ document.querySelectorAll('nav.bn button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+ const v=document.getElementById('v-'+b.dataset.v);v.scrollIntoView({block:'start'});if(b.dataset.v==='hist')renderHist();if(b.dataset.v==='prog')renderProg()});
+
+// timer
+let tEnd=0,tTot=0,tInt=null,ac=null;
+function unlockAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function beep(){try{if(!ac)return;[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.2);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function startTimer(sec,lbl){tTot=sec;tEnd=Date.now()+sec*1000;$('#tlbl').textContent=lbl||'Отдых';$('#tclock').classList.remove('end');clearInterval(tInt);tick();tInt=setInterval(tick,250)}
+function tick(){const left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$('#tclock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#tbar').style.width=(tTot?(1-left/tTot)*100:0)+'%';
+ if(left<=0){clearInterval(tInt);tInt=null;$('#tclock').classList.add('end');$('#tlbl').textContent='Время! Следующий подход';beep()}}
+document.querySelectorAll('#timer [data-t]').forEach(b=>b.addEventListener('click',()=>{unlockAudio();startTimer(+b.dataset.t,'')}));
+$('#tplus').addEventListener('click',()=>{if(!tInt){unlockAudio();startTimer(15,'');return}tEnd+=15000;tTot+=15});
+$('#tstop').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tEnd=Date.now();$('#tclock').textContent='0:00';$('#tbar').style.width='0';$('#tlbl').textContent='Таймер остановлен'});
+
+// ---- animated figures ----
+const RAD=Math.PI/180,V=(a,l)=>[Math.sin(a*RAD)*l,Math.cos(a*RAD)*l],ad=(p,q)=>[p[0]+q[0],p[1]+q[1]],mu=(p,k)=>[p[0]*k,p[1]*k],sb=(p,q)=>[p[0]-q[0],p[1]-q[1]];
+const nz=p=>{const l=Math.hypot(p[0],p[1])||1;return[p[0]/l,p[1]/l]};
+const f1=n=>n.toFixed(1);
+const L=(a,b,c)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${c}"/>`;
+const C=(p,r,c)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${c}"/>`;
+const Rc=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" class="eqf"/>`;
+const DB=p=>C(p,4.6,'w');
+const seat=(x,y,w)=>Rc(x,y,w,4)+L([x+w/2,y+4],[x+w/2,82],'eq');
+const DEF={hx:55,hy:44,t:0,a1:0,a2:0,l1:0,l2:0};
+const FIG={
+ legpress:{A:{hx:40,hy:60,t:-60,a1:20,a2:60,l1:165,l2:85},B:{l1:120,l2:120},
+  eq:P=>{const d=nz(sb(P.ft,P.hip)),p=[-d[1],d[0]],c=ad(P.ft,mu(d,3));return{b:L(ad(P.hip,[3,6]),ad(P.nk,[3,6]),'eqw')+L(ad(P.hip,[3,6]),[P.hip[0]+3,82],'eq')+L(c,ad(c,mu(d,16)),'eq')+L([104,82],[92,40],'eq'),f:L(ad(c,mu(p,10)),ad(c,mu(p,-10)),'eqw')}}},
+ bench:{A:{hx:42,hy:56,t:-90,a1:10,a2:172,l1:70},B:{a1:178,a2:180},
+  eq:P=>({b:Rc(2,59,48,4)+L([8,63],[8,82],'eq')+L([42,63],[42,82],'eq'),f:L(ad(P.ha,[-14,0]),ad(P.ha,[14,0]),'eq')+C(P.ha,7,'w')})},
+ latpd:{A:{hx:55,hy:60,t:-10,a1:175,a2:178,l1:90},B:{a1:-25,a2:155},
+  eq:P=>({b:L([P.ha[0],P.ha[1]],[52,-6],'cb')+L([96,-6],[96,82],'eq')+L([52,-6],[96,-6],'eq')+seat(44,63,22)+C(ad(P.kn,[0,-8]),4,'eqf'),f:L(ad(P.ha,[-11,0]),ad(P.ha,[11,0]),'eqw')})},
+ rdl:{A:{pin:'f',px:57,py:80},B:{t:65,l1:25,l2:5,a1:-15,a2:-15},eq:P=>({b:'',f:DB(P.ha)})},
+ ohp:{A:{hx:52,hy:62,a1:50,a2:175,l1:90},B:{a1:175,a2:178},
+  eq:P=>({b:seat(40,65,22)+L([44,66],[44,30],'eqw'),f:DB(P.ha)})},
+ facepull:{A:{t:-5,a1:95,a2:95,pin:'f',px:50,py:80},B:{t:-8,a1:-110,a2:80},
+  eq:P=>({b:L(P.ha,[112,10],'cb')+L([115,-6],[115,82],'eq')+C([112,10],2.5,'eqf'),f:C(P.ha,2.5,'eqf')})},
+ plank:{A:{hx:58,hy:68,t:-82,a2:90,l1:72,l2:72,nt:1},B:{hy:66.5},eq:()=>({b:Rc(18,82,86,2),f:''})},
+ goblet:{A:{t:6,a1:15,a2:165,pin:'f',px:57,py:80},B:{t:32,l1:88,l2:-30,a1:20,a2:165},eq:P=>({b:'',f:C(ad(P.ha,[2,2]),5.2,'w')})},
+ crow:{A:{hx:38,hy:64,t:15,a1:80,a2:85,l1:78,l2:100},B:{t:-12,a1:-40,a2:85},
+  eq:P=>({b:seat(22,67,24)+L([80,56],[80,74],'eqw')+L(P.ha,[113,62],'cb')+L([116,30],[116,82],'eq'),f:L(ad(P.ha,[0,-4]),ad(P.ha,[0,4]),'eqw')})},
+ incl:{A:{hx:56,hy:64,t:-45,a1:15,a2:150,l1:92},B:{a1:140,a2:140},
+  eq:P=>({b:L(ad(P.hip,[-2,6]),ad(P.nk,[-7,3]),'eqw')+seat(50,67,16)+L([36,52],[40,82],'eq'),f:DB(P.ha)})},
+ pullup:{A:{t:3,a1:178,a2:180,l1:35,l2:-75,pin:'h',px:58,py:-2},B:{t:-5,a1:-25,a2:162},
+  eq:()=>({b:L([28,-6],[28,82],'eq')+L([88,-6],[88,82],'eq'),f:L([28,-2],[88,-2],'eqw')})},
+ lunge:{A:{t:3,m1:0,m2:0,pin:'f',px:60,py:80},B:{t:5,l1:82,l2:-5,m1:-25,m2:-78},eq:P=>({b:'',f:DB(P.ha)})},
+ curl:{A:{pin:'f',px:56,py:80},B:{a1:8,a2:155},eq:P=>({b:'',f:DB(P.ha)})},
+ tri:{A:{t:12,a1:-5,a2:150,l1:5,l2:-5,pin:'f',px:52,py:80},B:{a2:15},
+  eq:P=>({b:L(P.ha,[80,-3],'cb')+L([84,-6],[84,82],'eq')+C([80,-3],2.5,'eqf'),f:L(ad(P.ha,[-3,0]),ad(P.ha,[3,0]),'eqw')})},
+ pallof:{A:{a1:10,a2:160,l1:8,l2:-8,pin:'f',px:55,py:80},B:{a1:88,a2:90},
+  eq:P=>({b:L(P.ha,[112,42],'cb')+L([116,10],[116,82],'eq')+C([112,42],2.5,'eqf'),f:C(P.ha,3,'eqf')})}
+};
+for(const k in FIG){FIG[k].A={...DEF,...FIG[k].A}}
+function lerpP(A,B,k){const o={};for(const key in A){const a=A[key],b=key in B?B[key]:a;o[key]=typeof a==='number'?a+(b-a)*k:a}return o}
+function fk(p){
+ const hip=[p.hx,p.hy],tv=[Math.sin(p.t*RAD)*28,-Math.cos(p.t*RAD)*28],nk=ad(hip,tv),hd=ad(nk,mu(tv,.32));
+ const el=ad(nk,V(p.a1,16)),ha=ad(el,V(p.a2,15)),kn=ad(hip,V(p.l1,19)),ft=ad(kn,V(p.l2,19)),to=ad(ft,V(p.l2+90,6));
+ const P={hip,nk,hd,el,ha,kn,ft,to};
+ if(p.m1!=null){P.kn2=ad(hip,V(p.m1,19));P.ft2=ad(P.kn2,V(p.m2,19));P.to2=ad(P.ft2,V(p.m2+90,6))}
+ if(p.pin){const s=p.pin==='h'?P.ha:P.ft,d=[p.px-s[0],p.py-s[1]];for(const k in P)P[k]=ad(P[k],d)}
+ return P}
+function drawFig(svg,k){
+ const F=FIG[svg.dataset.f];if(!F)return;const p=lerpP(F.A,F.B,k),P=fk(p),E=F.eq(P);
+ let s=L([4,82],[116,82],'gr')+E.b;
+ if(P.kn2)s+=L(P.hip,P.kn2,'bk')+L(P.kn2,P.ft2,'bk')+L(P.ft2,P.to2,'bk');
+ s+=L(P.hip,P.kn,'b')+L(P.kn,P.ft,'b')+(p.nt?'':L(P.ft,P.to,'b'))+L(P.hip,P.nk,'t')+C(P.hd,6.2,'hd')+L(P.nk,P.el,'b')+L(P.el,P.ha,'b')+E.f;
+ svg.firstChild.innerHTML=s}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen=new Set();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target))):null;
+function bindFigs(){if(io){io.disconnect();seen.clear()}document.querySelectorAll('.fig').forEach(f=>{drawFig(f,still?1:0);if(io)io.observe(f);else seen.add(f)})}
+let lastT=0;
+function loop(ts){if(ts-lastT>33){lastT=ts;const ph=(ts%2800)/2800;const k=ph<.42?(1-Math.cos(ph/.42*Math.PI))/2:ph<.5?1:ph<.92?(1+Math.cos((ph-.5)/.42*Math.PI))/2:0;seen.forEach(f=>drawFig(f,k))}requestAnimationFrame(loop)}
+if(!still)requestAnimationFrame(loop);
+
+function renderAll(){header();renderTrain();renderHist();renderProg()}
+renderAll();
+
+// cloud sync
+(async()=>{try{
+ if(typeof claude==='undefined'||!claude.use)return;
+ const db=await claude.use('db');const u=await claude.use('user');if(!db||!u)return;
+ const uid=await u.id();if(!uid)return;
+ const c=db.collection('data/users/'+uid);
+ const t=setTimeout(()=>{$('#sync').textContent='Облако не отвечает — сохраняю на этом устройстве'},10000);
+ c.onSnapshot(snap=>{
+  if(snap.metadata&&snap.metadata.fromCache)return;
+  clearTimeout(t);col=c;
+  const remote=snap.docs.map(d=>{const x=d.data();return{...x,id:d.id}});
+  const ids=new Set(remote.map(s=>String(s.id)));
+  const pend=sessions.filter(s=>s.pending&&!ids.has(String(s.id)));
+  sessions=remote.concat(pend);sortS();LS.set('gym.sessions',sessions);
+  pend.forEach(push);
+  $('#sync').textContent='Синхронизировано с вашим аккаунтом Claude';
+  header();renderHist();renderProg();
+ },()=>{clearTimeout(t);$('#sync').textContent='Нет связи с облаком — сохраняю на этом устройстве'});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
