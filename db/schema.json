@@ -23,5 +23,9 @@
     "A": ["legpress","bench","latpd","rdl","ohp","facepull","plank"],
     "B": ["goblet","crow","incl","pullup","lunge","curl","tri","pallof"]
   },
-  "localStorageKeys": ["gym.sessions", "gym.draft", "gym.sel"]
+  "localStorageKeys": ["gym.sessions", "gym.draft", "gym.sel", "gym.bw", "gym.lvl"],
+  "settings": {
+    "gym.bw": "body weight in kg, 35-200, default 78 — starting weights are computed from it",
+    "gym.lvl": "0 beginner, 1 returning after a break (default), 2 training regularly; multiplies starting weights by 0.8 / 1.0 / 1.2"
+  }
 }

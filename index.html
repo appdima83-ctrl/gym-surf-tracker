@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
   <button data-d="A" aria-pressed="true">Тренировка А<small>жимы, ноги</small></button>
   <button data-d="B" aria-pressed="false">Тренировка Б<small>тяги, кор</small></button>
  </div>
- <div class="warm glass"><b>Разминка 8–10 мин.</b> 5 мин гребной тренажёр или велосипед, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.</div>
+ <div class="warm glass"><b>Разминка 8–10 мин.</b> 3–5 мин скакалки или быстрой ходьбы на месте, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.</div>
  <div id="exlist"></div>
  <label class="fin glass"><input type="checkbox" id="finchk"><span id="fintxt"></span></label>
  <button class="go" id="save">Завершить и сохранить</button>
@@ -141,10 +141,19 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .stats div{padding:14px;border-radius:22px}
 .stats b{display:block;font:700 26px Poppins,sans-serif;color:var(--teal2)}
 .stats small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+.hact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.hact button{min-height:46px;border-radius:16px;background:var(--glass);border:1px solid var(--gb);font-size:13px;font-weight:600;padding:0 6px}
+.hact .danger{color:var(--coral)}
 </style>
 <section class="view" id="v-hist"><div class="wrap">
  <h2 class="sec">История</h2>
  <div class="stats" id="stats"></div>
+ <div class="hact">
+  <button id="hexp">Выгрузить в файл</button>
+  <button id="himp">Загрузить из файла</button>
+  <button id="hclr" class="danger">Очистить историю</button>
+ </div>
+ <input type="file" id="hfile" accept="application/json,.json" hidden>
  <div id="hlist"></div>
 </div></section>
 
@@ -175,6 +184,9 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
 .steps{display:grid;gap:8px}
 .steps div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:18px}
 .steps b{color:var(--teal2)}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cfg label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.cfg input,.cfg select{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;color:var(--ink);width:100%}
 </style>
 <section class="view rules" id="v-rules"><div class="wrap">
  <h2 class="sec">Памятка</h2>
@@ -188,6 +200,14 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
    <li>Если появятся отёки, моча станет тёмной или поднимется давление, прекратите тренировки и идите к врачу.</li>
   </ul>
  </div>
+ <div class="box glass" style="margin-top:14px">
+  <h2 class="sub" style="margin:0 0 8px">Ваши данные</h2>
+  <div class="cfg">
+   <label>Вес тела, кг<input id="bw" type="number" inputmode="decimal" min="35" max="200" step="0.5"></label>
+   <label>Опыт<select id="lvl"><option value="0">Новичок</option><option value="1">Возвращаюсь</option><option value="2">Регулярно</option></select></label>
+  </div>
+  <p class="pnote">От этих двух значений считаются стартовые веса в подсказках к упражнениям.</p>
+ </div>
  <h2 class="sub">8 недель</h2>
  <div class="steps">
   <div class="glass"><b>Нед. 1–2</b><span>Подбор весов, 3 повтора в запасе</span></div>
@@ -200,6 +220,7 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
   <li>Накануне сёрфа ноги тяжело не нагружайте.</li>
   <li>Отдых: 90–120 сек в базовых упражнениях, 60 сек в остальных.</li>
   <li>Не задерживайте дыхание, выдыхайте на подъёме веса.</li>
+  <li>Две тренировки в неделю — минимум, чтобы удержать мышцы в дефиците. Найдёте третью (чередуя А и Б) — результат придёт быстрее, но дефицит калорий всё равно решает больше.</li>
  </ul></div>
  <h2 class="sub">Рельеф и питание</h2>
  <div class="box glass"><ul>
@@ -246,23 +267,23 @@ nav.bn button[aria-selected=true]{color:var(--teal2);background:light-dark(rgba(
 <script>
 {
 const P={
- A:{t:'Тренировка А',fin:'Финиш: 8 мин интервалов на велосипеде (30 сек быстро / 60 сек спокойно)',ex:[
-  {id:'legpress',n:'Жим ногами в тренажёре',s:3,lo:8,hi:10,rest:120,q:'leg press proper form'},
-  {id:'bench',n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:120,q:'bench press proper form'},
-  {id:'latpd',n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:90,q:'lat pulldown proper form'},
-  {id:'rdl',n:'Румынская тяга с гантелями',s:3,lo:10,hi:10,rest:90,q:'dumbbell romanian deadlift form'},
-  {id:'ohp',n:'Жим гантелей сидя вверх',s:3,lo:10,hi:10,rest:90,q:'seated dumbbell shoulder press form'},
-  {id:'facepull',n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:45,q:'cable face pull form',ss:'Суперсет с планкой'},
-  {id:'plank',n:'Планка',s:3,lo:40,hi:40,rest:60,u:'сек',bw:1,q:'plank proper form'}]},
+ A:{t:'Тренировка А',fin:'Финиш: 8 мин интервалов со скакалкой — 30 сек прыжки / 60 сек шаг на месте. Без скакалки: 30 сек быстрых шагов на месте с высоким коленом',ex:[
+  {id:'legpress',sw:[{k:.70,step:5,lbl:'на каретке'}],n:'Жим ногами в тренажёре',s:3,lo:8,hi:10,rest:120,q:'leg press proper form'},
+  {id:'bench',sw:[{k:.50,step:2.5,lbl:'штанга'},{k:.20,each:1,step:2,lbl:'гантели'}],n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:120,q:'bench press proper form'},
+  {id:'latpd',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:90,q:'lat pulldown proper form'},
+  {id:'rdl',sw:[{k:.17,each:1,step:2,lbl:'гантели'}],n:'Румынская тяга с гантелями',s:3,lo:10,hi:10,rest:90,q:'dumbbell romanian deadlift form'},
+  {id:'ohp',sw:[{k:.14,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей сидя вверх',s:3,lo:10,hi:10,rest:90,q:'seated dumbbell shoulder press form'},
+  {id:'facepull',sw:[{k:.20,step:2.5,lbl:'стек'}],n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:45,q:'cable face pull form',ss:'Суперсет с планкой'},
+  {id:'plank',sw:{txt:'30–40 сек в подходе, без веса'},n:'Планка',s:3,lo:40,hi:40,rest:60,u:'сек',bw:1,q:'plank proper form'}]},
  B:{t:'Тренировка Б',fin:'Финиш: поп-апы с пола как на доске, 3×8',ex:[
-  {id:'goblet',n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:10,rest:120,q:'goblet squat form'},
-  {id:'crow',n:'Тяга нижнего блока сидя',s:3,lo:10,hi:12,rest:90,q:'seated cable row form'},
-  {id:'incl',n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:90,q:'incline dumbbell press form'},
-  {id:'pullup',n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:120,bw:1,wl:'доп. кг',q:'pull up proper form'},
-  {id:'lunge',n:'Выпады с гантелями в ходьбе',s:3,lo:10,hi:10,rest:90,q:'dumbbell walking lunge form',note:'повторы на каждую ногу'},
-  {id:'curl',n:'Сгибания на бицепс',s:3,lo:12,hi:12,rest:30,q:'dumbbell bicep curl form',ss:'Суперсет с трицепсом'},
-  {id:'tri',n:'Разгибания на трицепс в блоке',s:3,lo:12,hi:12,rest:60,q:'triceps pushdown form'},
-  {id:'pallof',n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:60,q:'pallof press form',note:'повторы на каждую сторону'}]}
+  {id:'goblet',sw:[{k:.22,step:2,lbl:'одна гантель'}],n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:10,rest:120,q:'goblet squat form'},
+  {id:'crow',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга нижнего блока сидя',s:3,lo:10,hi:12,rest:90,q:'seated cable row form'},
+  {id:'incl',sw:[{k:.16,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:90,q:'incline dumbbell press form'},
+  {id:'pullup',sw:{txt:'гравитрон с компенсацией 35–45% веса; своим весом — 3×5'},n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:120,bw:1,wl:'доп. кг',q:'pull up proper form'},
+  {id:'lunge',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Выпады с гантелями в ходьбе',s:3,lo:10,hi:10,rest:90,q:'dumbbell walking lunge form',note:'повторы на каждую ногу'},
+  {id:'curl',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Сгибания на бицепс',s:3,lo:12,hi:12,rest:30,q:'dumbbell bicep curl form',ss:'Суперсет с трицепсом'},
+  {id:'tri',sw:[{k:.22,step:2.5,lbl:'стек'}],n:'Разгибания на трицепс в блоке',s:3,lo:12,hi:12,rest:60,q:'triceps pushdown form'},
+  {id:'pallof',sw:[{k:.15,step:2.5,lbl:'стек'}],n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:60,q:'pallof press form',note:'повторы на каждую сторону'}]}
 };
 const ALL=[...P.A.ex,...P.B.ex];
 const $=s=>document.querySelector(s);
@@ -270,6 +291,14 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let sessions=LS.get('gym.sessions',[]);
 let draft=LS.get('gym.draft',null);
 let col=null;
+const LV=[.8,1,1.2];
+const bodyW=()=>{const v=+LS.get('gym.bw',78);return v>=35&&v<=200?v:78};
+const lvlK=()=>LV[+LS.get('gym.lvl',1)]||1;
+const rndTo=(x,st)=>Math.round(x/st)*st;
+function startW(e){const sp=e.sw;if(!sp)return'';if(sp.txt)return sp.txt;
+ return sp.map(v=>(v.each?'2×':'')+fmtW(rndTo(bodyW()*v.k*lvlK(),v.step))+' кг '+v.lbl).join(' или ')}
+function startNum(e){const sp=e.sw;if(!sp||sp.txt||!sp.length)return'';
+ return rndTo(bodyW()*sp[0].k*lvlK(),sp[0].step)}
 const sortS=()=>sessions.sort((a,b)=>+a.id-+b.id);
 sortS();
 
@@ -283,7 +312,10 @@ const fmtW=w=>String(Math.round(w*10)/10).replace('.',',');
 
 function advise(e,wk){
  const L=lastOf(e.id);const u=e.u||'повт';
- if(!L)return{t:wk<=2?'Первый раз: подберите вес, чтобы оставалось 3 повтора в запасе':'Нет записей — подберите рабочий вес',w:''};
+ if(!L){const sp=e.sw;
+  if(!sp)return{t:'Нет записей — подберите вес, чтобы оставалось 3 повтора в запасе',w:''};
+  if(sp.txt)return{t:'Старт: '+sp.txt,w:''};
+  return{t:`Старт: ${startW(e)} — расчёт от вашего веса. Если в запасе осталось больше 3 повторов, в следующем подходе добавьте`,w:startNum(e)};}
  const w=Math.max(...L.map(r=>+r.w||0));
  const prev=L.map(r=>(+r.w?fmtW(+r.w)+'×':'')+r.r).join(', ');
  if(wk===8)return{t:`Прошлый раз: ${prev}. Разгрузка: тот же вес, 2 подхода`,w:w||''};
@@ -488,6 +520,42 @@ function bindFigs(){if(io){io.disconnect();seen.clear()}document.querySelectorAl
 let lastT=0;
 function loop(ts){if(ts-lastT>33){lastT=ts;const ph=(ts%2800)/2800;const k=ph<.42?(1-Math.cos(ph/.42*Math.PI))/2:ph<.5?1:ph<.92?(1+Math.cos((ph-.5)/.42*Math.PI))/2:0;seen.forEach(f=>drawFig(f,k))}requestAnimationFrame(loop)}
 if(!still)requestAnimationFrame(loop);
+
+$('#bw').value=bodyW();$('#lvl').value=String(+LS.get('gym.lvl',1));
+$('#bw').addEventListener('change',ev=>{const v=+ev.target.value;
+ if(!(v>=35&&v<=200)){ev.target.value=bodyW();toast('Вес от 35 до 200 кг');return}
+ LS.set('gym.bw',v);refreshStart()});
+$('#lvl').addEventListener('change',ev=>{LS.set('gym.lvl',+ev.target.value);refreshStart()});
+function refreshStart(){
+ const fresh=!Object.values(draft.rows).some(rs=>rs.some(r=>r.d||r.r));
+ if(fresh){const sw=draft.sw;draft=newDraft(draft.day);draft.sw=sw;keep()}
+ renderTrain();toast(fresh?'Стартовые веса пересчитаны':'Подсказки обновлены, начатые подходы не трогаю')}
+
+$('#hexp').addEventListener('click',()=>{
+ if(!sessions.length){toast('История пуста');return}
+ const data={exportedAt:new Date().toISOString(),source:'Зал и сёрф',count:sessions.length,sessions};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='gym-sessions-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ toast(`Выгружено тренировок: ${sessions.length}`)});
+$('#himp').addEventListener('click',()=>$('#hfile').click());
+$('#hfile').addEventListener('change',async ev=>{
+ const f=ev.target.files&&ev.target.files[0];ev.target.value='';if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());const arr=Array.isArray(d)?d:(d&&d.sessions);
+  if(!Array.isArray(arr))throw new Error('shape');
+  const have=new Set(sessions.map(x=>String(x.id)));let add=0;
+  for(const x of arr){if(!x||!x.id||!x.ex||have.has(String(x.id)))continue;
+   const rec={...x,id:String(x.id),pending:1};sessions.push(rec);have.add(rec.id);push(rec);add++}
+  sortS();LS.set('gym.sessions',sessions);renderAll();
+  toast(add?`Добавлено тренировок: ${add}`:'Новых тренировок в файле нет');
+ }catch(e){toast('Не похоже на файл истории')}});
+$('#hclr').addEventListener('click',ev=>{
+ if(!sessions.length){toast('История уже пуста');return}
+ if(!confirmTap(ev.target,`Нажмите ещё раз: удалится ${sessions.length} трен. без возврата`))return;
+ const ids=sessions.map(x=>String(x.id));sessions=[];LS.set('gym.sessions',sessions);
+ if(col)ids.forEach(id=>col.doc(id).delete().catch(()=>{}));
+ renderAll();toast('История очищена')});
 
 function renderAll(){header();renderTrain();renderHist();renderProg()}
 renderAll();
