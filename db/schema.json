@@ -20,8 +20,9 @@
     "dur": "map exerciseId -> seconds under load from the per-exercise stopwatch; key missing if it was never started"
   },
   "exerciseIds": {
-    "A": ["legpress","bench","latpd","rdl","ohp","facepull","plank"],
-    "B": ["goblet","crow","incl","pullup","lunge","curl","tri","pallof"]
+    "A": ["legpress","bench","latpd","ohp","rdl","facepull","plank","pallof"],
+    "B": ["goblet","pullup","incl","crow","lunge","curl","tri","plank","pallof"],
+    "note": "plank and pallof appear in both days with different rest; the exercise is always looked up in the current day, not in the shared list"
   },
   "localStorageKeys": ["gym.sessions", "gym.draft", "gym.sel", "gym.bw", "gym.lvl"],
   "settings": {

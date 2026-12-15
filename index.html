@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
   <button data-d="A" aria-pressed="true">Тренировка А<small>жимы, ноги</small></button>
   <button data-d="B" aria-pressed="false">Тренировка Б<small>тяги, кор</small></button>
  </div>
- <div class="warm glass"><b>Разминка 8–10 мин.</b> 3–5 мин скакалки или быстрой ходьбы на месте, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.</div>
+ <div class="warm glass" id="warm"></div>
  <div id="exlist"></div>
  <label class="fin glass"><input type="checkbox" id="finchk"><span id="fintxt"></span></label>
  <button class="go" id="save">Завершить и сохранить</button>
@@ -216,18 +216,22 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
  </div>
  <h2 class="sub">Неделя</h2>
  <div class="box glass"><ul>
-  <li>Тренировка А, например, во вторник, Б — в пятницу, сёрф на выходных.</li>
-  <li>Накануне сёрфа ноги тяжело не нагружайте.</li>
-  <li>Отдых: 90–120 сек в базовых упражнениях, 60 сек в остальных.</li>
-  <li>Не задерживайте дыхание, выдыхайте на подъёме веса.</li>
-  <li>Две тренировки в неделю — минимум, чтобы удержать мышцы в дефиците. Найдёте третью (чередуя А и Б) — результат придёт быстрее, но дефицит калорий всё равно решает больше.</li>
+  <li>Три тренировки в неделю через день: пн — А, ср — Б, пт — А, дальше порядок сдвигается сам. Приложение подставляет следующий день автоматически.</li>
+  <li>Сёрф на выходных. Накануне сёрфа ноги тяжело не нагружайте.</li>
+  <li>Упражнения идут парами: сделали первое — сразу второе, отдых только после пары. Так тренировка укладывается в 50 минут и держит пульс выше.</li>
+  <li>Отдых: 90 сек после первого упражнения дня, 75 сек после силовой пары, 45 сек после кора. Таймер запускается сам.</li>
+  <li>Не задерживайте дыхание, выдыхайте на усилии.</li>
+  <li>Две тренировки вместо трёх — тоже рабочий вариант, просто результат придёт медленнее.</li>
  </ul></div>
- <h2 class="sub">Рельеф и питание</h2>
+ <h2 class="sub">Рельеф и живот: что решает</h2>
  <div class="box glass"><ul>
-  <li>Ешьте примерно на 300–400 ккал меньше расхода. Цель — минус 0,3–0,5 кг в неделю.</li>
-  <li>Проходите 8–10 тысяч шагов в день.</li>
-  <li>Три приёма пищи: белок в согласованной с врачом норме, овощи и умеренно крупы.</li>
-  <li>Сладкие напитки и алкоголь лучше убрать.</li>
+  <li>Живот не убирается упражнениями на пресс: локально жир не сжигается. Планка и Pallof делают талию собраннее и крепче, но видимым пресс становится только от общего снижения жира.</li>
+  <li>Дефицит 300–400 ккал от расхода. Цель — минус 0,3–0,5 кг в неделю. Быстрее — значит терять мышцы, а вместе с ними и упругость, ради которой всё затевалось.</li>
+  <li>Белок — главный инструмент сохранения мышц в дефиците, но вашу норму задаёт нефролог. Самостоятельно её не поднимайте.</li>
+  <li>8–10 тысяч шагов в день. За неделю они сжигают больше, чем сами тренировки.</li>
+  <li>Сон 7–8 часов: недосып поднимает аппетит и роняет силу на тренировке.</li>
+  <li>Три приёма пищи: белок в согласованной с врачом норме, овощи и умеренно крупы. Сладкие напитки и алкоголь лучше убрать.</li>
+  <li>Вакуум живота: утром натощак 3×15 сек. Подтягивает поперечную мышцу, талия выглядит собраннее — но жир это не убирает.</li>
  </ul></div>
 </div></section>
 </main>
@@ -267,25 +271,27 @@ nav.bn button[aria-selected=true]{color:var(--teal2);background:light-dark(rgba(
 <script>
 {
 const P={
- A:{t:'Тренировка А',fin:'Финиш: 8 мин интервалов со скакалкой — 30 сек прыжки / 60 сек шаг на месте. Без скакалки: 30 сек быстрых шагов на месте с высоким коленом',ex:[
-  {id:'legpress',sw:[{k:.70,step:5,lbl:'на каретке'}],n:'Жим ногами в тренажёре',s:3,lo:8,hi:10,rest:120,q:'leg press proper form'},
-  {id:'bench',sw:[{k:.50,step:2.5,lbl:'штанга'},{k:.20,each:1,step:2,lbl:'гантели'}],n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:120,q:'bench press proper form'},
-  {id:'latpd',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:90,q:'lat pulldown proper form'},
-  {id:'rdl',sw:[{k:.17,each:1,step:2,lbl:'гантели'}],n:'Румынская тяга с гантелями',s:3,lo:10,hi:10,rest:90,q:'dumbbell romanian deadlift form'},
-  {id:'ohp',sw:[{k:.14,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей сидя вверх',s:3,lo:10,hi:10,rest:90,q:'seated dumbbell shoulder press form'},
-  {id:'facepull',sw:[{k:.20,step:2.5,lbl:'стек'}],n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:45,q:'cable face pull form',ss:'Суперсет с планкой'},
-  {id:'plank',sw:{txt:'30–40 сек в подходе, без веса'},n:'Планка',s:3,lo:40,hi:40,rest:60,u:'сек',bw:1,q:'plank proper form'}]},
- B:{t:'Тренировка Б',fin:'Финиш: поп-апы с пола как на доске, 3×8',ex:[
-  {id:'goblet',sw:[{k:.22,step:2,lbl:'одна гантель'}],n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:10,rest:120,q:'goblet squat form'},
-  {id:'crow',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга нижнего блока сидя',s:3,lo:10,hi:12,rest:90,q:'seated cable row form'},
-  {id:'incl',sw:[{k:.16,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:90,q:'incline dumbbell press form'},
-  {id:'pullup',sw:{txt:'гравитрон с компенсацией 35–45% веса; своим весом — 3×5'},n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:120,bw:1,wl:'доп. кг',q:'pull up proper form'},
-  {id:'lunge',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Выпады с гантелями в ходьбе',s:3,lo:10,hi:10,rest:90,q:'dumbbell walking lunge form',note:'повторы на каждую ногу'},
-  {id:'curl',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Сгибания на бицепс',s:3,lo:12,hi:12,rest:30,q:'dumbbell bicep curl form',ss:'Суперсет с трицепсом'},
-  {id:'tri',sw:[{k:.22,step:2.5,lbl:'стек'}],n:'Разгибания на трицепс в блоке',s:3,lo:12,hi:12,rest:60,q:'triceps pushdown form'},
-  {id:'pallof',sw:[{k:.15,step:2.5,lbl:'стек'}],n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:60,q:'pallof press form',note:'повторы на каждую сторону'}]}
+ A:{t:'Тренировка А',dur:'≈50 мин',fin:'Финиш: 6 мин скакалки — 30 сек прыжки / 30 сек шаг на месте. Без скакалки: шаги на месте с высоким коленом',ex:[
+  {id:'legpress',sw:[{k:.70,step:5,lbl:'на каретке'}],n:'Жим ногами в тренажёре',s:3,lo:10,hi:12,rest:90,q:'leg press proper form'},
+  {id:'bench',sw:[{k:.50,step:2.5,lbl:'штанга'},{k:.20,each:1,step:2,lbl:'гантели'}],n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:15,q:'bench press proper form',ss:'1-е в суперсете с тягой верхнего блока — переходите сразу'},
+  {id:'latpd',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:75,q:'lat pulldown proper form',ss:'2-е в суперсете — после него отдых'},
+  {id:'ohp',sw:[{k:.14,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей сидя вверх',s:3,lo:10,hi:12,rest:15,q:'seated dumbbell shoulder press form',ss:'1-е в суперсете с румынской тягой'},
+  {id:'rdl',sw:[{k:.17,each:1,step:2,lbl:'гантели'}],n:'Румынская тяга с гантелями',s:3,lo:10,hi:12,rest:75,q:'dumbbell romanian deadlift form',ss:'2-е в суперсете — после него отдых'},
+  {id:'facepull',sw:[{k:.20,step:2.5,lbl:'стек'}],n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:15,q:'cable face pull form',ss:'1-е в суперсете с планкой'},
+  {id:'plank',sw:{txt:'45 сек в подходе, без веса'},n:'Планка',s:3,lo:45,hi:45,rest:60,u:'сек',bw:1,q:'plank proper form',ss:'2-е в суперсете — после него отдых'},
+  {id:'pallof',sw:[{k:.15,step:2.5,lbl:'стек'}],n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:45,q:'pallof press form',note:'повторы на каждую сторону'}]},
+ B:{t:'Тренировка Б',dur:'≈50 мин',fin:'Финиш: поп-апы с пола как на доске 3×8, затем 4 мин скакалки',ex:[
+  {id:'goblet',sw:[{k:.22,step:2,lbl:'одна гантель'}],n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:12,rest:90,q:'goblet squat form'},
+  {id:'pullup',sw:{txt:'гравитрон с компенсацией 35–45% веса; своим весом — 3×5'},n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:15,bw:1,wl:'доп. кг',q:'pull up proper form',ss:'1-е в суперсете с жимом на наклонной'},
+  {id:'incl',sw:[{k:.16,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:75,q:'incline dumbbell press form',ss:'2-е в суперсете — после него отдых'},
+  {id:'crow',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга нижнего блока сидя',s:3,lo:10,hi:12,rest:15,q:'seated cable row form',ss:'1-е в суперсете с выпадами'},
+  {id:'lunge',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Выпады с гантелями в ходьбе',s:3,lo:10,hi:10,rest:75,q:'dumbbell walking lunge form',note:'повторы на каждую ногу',ss:'2-е в суперсете — после него отдых'},
+  {id:'curl',sw:[{k:.11,each:1,step:2,lbl:'гантели'}],n:'Сгибания на бицепс',s:2,lo:12,hi:12,rest:15,q:'dumbbell bicep curl form',ss:'1-е в суперсете с трицепсом'},
+  {id:'tri',sw:[{k:.22,step:2.5,lbl:'стек'}],n:'Разгибания на трицепс в блоке',s:2,lo:12,hi:12,rest:45,q:'triceps pushdown form',ss:'2-е в суперсете — после него отдых'},
+  {id:'plank',sw:{txt:'45 сек в подходе, без веса'},n:'Планка',s:3,lo:45,hi:45,rest:15,u:'сек',bw:1,q:'plank proper form',ss:'1-е в суперсете с Pallof press'},
+  {id:'pallof',sw:[{k:.15,step:2.5,lbl:'стек'}],n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:45,q:'pallof press form',note:'повторы на каждую сторону',ss:'2-е в суперсете — после него отдых'}]}
 };
-const ALL=[...P.A.ex,...P.B.ex];
+const ALL=[...new Map([...P.A.ex,...P.B.ex].map(e=>[e.id,e])).values()];
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let sessions=LS.get('gym.sessions',[]);
@@ -359,6 +365,7 @@ function renderTrain(){
  // fill values safely
  day.ex.forEach(e=>{const card=document.querySelector(`.ex[data-id="${e.id}"]`);card.querySelector('.hint').textContent=advise(e,wk).t;
   (draft.rows[e.id]||[]).forEach((r,j)=>{const s=card.querySelector(`.set[data-j="${j}"]`);const w=s.querySelector('[data-f=w]');if(w)w.value=r.w;s.querySelector('[data-f=r]').value=r.r})});
+ $('#warm').innerHTML=`<b>${day.t} · ${day.dur}</b><br>Разминка 8–10 мин: 3–5 мин скакалки или быстрой ходьбы на месте, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.`;
  $('#fintxt').textContent=day.fin;$('#finchk').checked=!!draft.fin;
  updSW();updProg();bindFigs();
 }
@@ -377,7 +384,8 @@ const keep=()=>LS.set('gym.draft',draft);
 
 $('#exlist').addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;const id=ev.target.closest('.ex').dataset.id;const j=+ev.target.closest('.set').dataset.j;draft.rows[id][j][f]=ev.target.value.replace(',','.');keep()});
 $('#exlist').addEventListener('click',ev=>{
- const card=ev.target.closest('.ex');if(!card)return;const id=card.dataset.id;const e=ALL.find(x=>x.id===id);
+ const card=ev.target.closest('.ex');if(!card)return;const id=card.dataset.id;
+ const e=P[draft.day].ex.find(x=>x.id===id)||ALL.find(x=>x.id===id);
  if(ev.target.closest('.addset')){const rs=draft.rows[id];const l=rs[rs.length-1]||{w:''};rs.push({w:l.w,r:'',d:0});keep();renderTrain();return}
  const swb=ev.target.closest('.swb');
  if(swb){const t=draft.sw[id]||(draft.sw[id]={acc:0,st:0});
@@ -434,7 +442,10 @@ function renderHist(){
 $('#hlist').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(!b)return;if(!confirmTap(b,'Нажмите ещё раз, чтобы удалить тренировку'))return;
  const id=b.closest('.sess').dataset.id;sessions=sessions.filter(s=>String(s.id)!==id);LS.set('gym.sessions',sessions);if(col)col.doc(id).delete().catch(()=>{});renderAll()});
 
-$('#exsel').innerHTML=['A','B'].map(d=>`<optgroup label="${P[d].t}">${P[d].ex.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`).join('');
+{const put=new Set();
+ $('#exsel').innerHTML=['A','B'].map(d=>{
+  const items=P[d].ex.filter(e=>{if(put.has(e.id))return false;put.add(e.id);return true});
+  return items.length?`<optgroup label="${P[d].t}">${items.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</optgroup>`:''}).join('')}
 $('#exsel').value=LS.get('gym.sel','legpress');
 $('#exsel').addEventListener('change',ev=>{LS.set('gym.sel',ev.target.value);renderProg()});
 function renderProg(){
