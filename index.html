@@ -23,6 +23,7 @@
 --hl:inset 0 1px 0 rgba(255,255,255,.075);
 --blur:saturate(140%) blur(16px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;color:var(--ink);
  background:
@@ -262,7 +263,7 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
 
 <section class="view on" id="v-dash"><div class="wrap">
  <div class="hero">
-  <h2>Сегодня</h2>
+  <h2 id="todayh">Сегодня</h2>
   <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="ringt">0%</b></div>
   <ul class="kv">
    <li><span>Подходы</span><b id="progt">0 / 0</b></li>
@@ -552,10 +553,8 @@ function updKcal(){
    el.title='Сожжено по отмеченным подходам'}
   else{el.textContent='~'+Math.round(kcalPlanned(e))+' ккал';el.classList.add('est');
    el.title='Прогноз: столько выйдет, если сделать все подходы'}});
- const now=Math.round(kcalDraft());
- let plan=0;for(const e of P[draft.day].ex)plan+=kcalPlanned(e);
- const f=P[draft.day].finK;plan+=f.met*bodyW()*f.min/60;
- plan=Math.round(plan);
+ const t=todayStats();
+ const now=Math.round(t.kcal),plan=Math.round(t.planKcal);
  $('#kcalnow').innerHTML=now+' ккал'+(plan>now?` <small>из ~${plan}</small>`:'');
 }
 
@@ -597,11 +596,41 @@ function updSumm(){
   const u=(P[draft.day].ex.find(x=>x.id===id)||{}).u||'повт';
   el.textContent=done.map(r=>(+r.w?fmtW(+r.w)+'×':'')+(r.r||0)).join(', ')+(swSec(id)?' · '+fmtT(swSec(id)):'')})
 }
-function updProg(){let n=0,d=0;
- for(const e of P[draft.day].ex)for(const r of draft.rows[e.id]||[]){n++;if(r.d)d++}
- $('#progt').textContent=`${d} / ${n}`;const f=n?d/n:0;
- $('#ring').style.strokeDashoffset=String(314.16*(1-f));$('#ringt').textContent=Math.round(f*100)+'%';
- $('#nextbtn').textContent='Начать '+(draft.day==='A'?'А':'Б');
+function todayStats(){
+ const k=dayKey(Date.now());
+ const saved=sessions.filter(x=>dayKey(x.id)===k);
+ let done=0,plan=0,kcal=0;
+ for(const x of saved){
+  let n=0;for(const id in x.ex)n+=x.ex[id].length;
+  done+=n;plan+=n;kcal+=kcalSession(x);
+ }
+ const savedKcal=kcal;
+ let dn=0,pn=0;
+ for(const e of P[draft.day].ex)for(const r of draft.rows[e.id]||[]){pn++;if(r.d)dn++}
+ // следующую тренировку подмешиваем в план дня, только если её уже начали;
+ // иначе завершённый день выглядел бы наполовину сделанным
+ const count=dn>0||!saved.length;
+ let planKcal=savedKcal;
+ if(count){
+  done+=dn;plan+=pn;kcal+=kcalDraft();
+  let planDraft=0;
+  for(const e of P[draft.day].ex)planDraft+=kcalPlanned(e);
+  const f=P[draft.day].finK;planDraft+=f.met*bodyW()*f.min/60;
+  planKcal+=planDraft;
+ }
+ return{done,plan,kcal,planKcal,saved,draftDone:dn};
+}
+function updProg(){
+ const t=todayStats();
+ $('#progt').textContent=`${t.done} / ${t.plan}`;
+ const f=t.plan?t.done/t.plan:0;
+ $('#ring').style.strokeDashoffset=String(314.16*(1-f));
+ $('#ringt').textContent=Math.round(f*100)+'%';
+ const names=t.saved.map(x=>P[x.day]?P[x.day].t.replace('Тренировка ','').trim():'?');
+ $('#todayh').textContent=names.length
+  ? (names.length===1?`Сегодня — тренировка ${names[0]} сделана`:`Сегодня — сделаны ${names.join(' и ')}`)
+  : 'Сегодня';
+ $('#nextbtn').textContent=(t.draftDone?'Продолжить ':'Начать ')+(draft.day==='A'?'А':'Б');
 }
 
 $('#exlist').addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)return;
