@@ -6,10 +6,32 @@
     "day": "A",
     "fin": 1,
     "ex": {
-      "legpress": [{"w": 80, "r": 10}, {"w": 80, "r": 10}, {"w": 80, "r": 9}],
-      "plank": [{"w": 0, "r": 40}]
+      "legpress": [
+        {
+          "w": 80,
+          "r": 10
+        },
+        {
+          "w": 80,
+          "r": 10
+        },
+        {
+          "w": 80,
+          "r": 9
+        }
+      ],
+      "plank": [
+        {
+          "w": 0,
+          "r": 40
+        }
+      ]
     },
-    "dur": {"legpress": 214, "plank": 120}
+    "dur": {
+      "legpress": 214,
+      "plank": 120
+    },
+    "kcal": 312
   },
   "fields": {
     "id": "string, timestamp in ms",
@@ -17,16 +39,49 @@
     "day": "\"A\" or \"B\"",
     "fin": "1 if the finisher was done",
     "ex": "map exerciseId -> list of sets {w: weight kg, r: reps or seconds}",
-    "dur": "map exerciseId -> seconds under load from the per-exercise stopwatch; key missing if it was never started"
+    "dur": "map exerciseId -> seconds under load from the per-exercise stopwatch; key missing if it was never started",
+    "kcal": "estimated calories burned, MET model: intensity x body weight x time; time from the per-exercise stopwatch or estimated from sets and reps"
   },
   "exerciseIds": {
-    "A": ["legpress","bench","latpd","ohp","rdl","facepull","plank","pallof"],
-    "B": ["goblet","pullup","incl","crow","lunge","curl","tri","plank","pallof"],
+    "A": [
+      "legpress",
+      "bench",
+      "latpd",
+      "ohp",
+      "rdl",
+      "facepull",
+      "plank",
+      "pallof"
+    ],
+    "B": [
+      "goblet",
+      "pullup",
+      "incl",
+      "crow",
+      "lunge",
+      "curl",
+      "tri",
+      "plank",
+      "pallof"
+    ],
     "note": "plank and pallof appear in both days with different rest; the exercise is always looked up in the current day, not in the shared list"
   },
-  "localStorageKeys": ["gym.sessions", "gym.draft", "gym.sel", "gym.bw", "gym.lvl"],
+  "localStorageKeys": [
+    "gym.sessions",
+    "gym.draft",
+    "gym.sel",
+    "gym.bw",
+    "gym.lvl",
+    "gym.weights"
+  ],
   "settings": {
     "gym.bw": "body weight in kg, 35-200, default 78 — starting weights are computed from it",
-    "gym.lvl": "0 beginner, 1 returning after a break (default), 2 training regularly; multiplies starting weights by 0.8 / 1.0 / 1.2"
+    "gym.lvl": "0 beginner, 1 returning after a break (default), 2 training regularly; multiplies starting weights by 0.8 / 1.0 / 1.2",
+    "gym.weights": "list of body measurements {id: timestamp ms, w: kg, waist: cm or 0}; one entry per day, a new entry for the same day replaces the previous one"
+  },
+  "images": {
+    "source": "https://wger.de",
+    "license": "CC BY-SA 3.0 and 4.0",
+    "note": "downloaded into img/, authors and per-exercise licenses are listed in the app under Памятка"
   }
 }
