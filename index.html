@@ -8,8 +8,10 @@
 <meta name="claude:search" content="Тёмный трекер тренировок в зале: дашборд с кольцом прогресса, расходом калорий и графиком веса, две полнотелые тренировки с суперсетами, секундомер и таймер отдыха на каждом упражнении, фотографии техники и анимированные схемы движений. Лаймовый акцент на почти чёрном фоне, крупные цифры, нижняя навигация; похоже на минималистичное фитнес-приложение.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Patefon Light';src:url('fonts/patefon-light.ttf') format('truetype');
+ font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:dark;
 --bg:#0B0C0B;--card:#151714;--card2:#1E211C;--field:#232620;
 --ink:#F2F4EF;--mute:#8C938A;--line:rgba(255,255,255,.09);
@@ -20,13 +22,13 @@ html{background:var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
  font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;
  padding-bottom:calc(168px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.08;margin:0;font-weight:600;letter-spacing:-.02em}
+h1,h2,h3{font-family:'Patefon Light',Inter,sans-serif;line-height:1.08;margin:0;font-weight:400;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:0 16px;background:none;color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.03em}
+.num{font-family:'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;font-weight:400;letter-spacing:-.01em}
 .muted{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -49,14 +51,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .ring .bg{stroke:rgba(13,20,3,.17)}
 .ring .fg{stroke:#15200A;transition:stroke-dashoffset .5s}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 25px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 27px 'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums}
 .kv{list-style:none;margin:0;padding:0;font-size:14px}
 .kv li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .kv li span{opacity:.72}
-.kv b{font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.kv b{font-family:'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .tile{padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.tile b{display:block;font:700 23px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tile b{display:block;font:400 25px 'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .tile small{color:var(--mute);font-size:12px;line-height:1.25;display:block;margin-top:3px}
 .tile.acc b{color:var(--lime)}
 
@@ -76,7 +78,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .wrow label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
 .wrow input{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px}
-.wrow button{align-self:end;min-height:46px;background:var(--lime);color:#15200A;font-weight:700;border-radius:14px;padding:0 18px}
+.wrow button{align-self:end;min-height:46px;background:var(--lime);color:#15200A;font-weight:600;border-radius:14px;padding:0 18px}
 .chart{margin-top:16px}
 .chart svg{width:100%;height:132px;display:block;overflow:visible}
 .chart .ln{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
@@ -97,7 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .chips button[aria-pressed=true]{background:var(--lime);color:#15200A;border-color:transparent}
 .chips small{font-weight:500;opacity:.68;font-size:11px}
 .warm{margin:14px 0;padding:16px 18px;font-size:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-.warm b{color:var(--lime);font-family:'Space Grotesk',sans-serif;font-size:15px}
+.warm b{color:var(--lime);font-family:'Patefon Light',Inter,sans-serif;font-size:16px;font-weight:400}
 
 .ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:14px 0;transition:opacity .25s}
 .media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;max-height:230px;margin-bottom:12px;
@@ -120,20 +122,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .fig .gr{stroke:rgba(255,255,255,.12);stroke-width:2}
 .exh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px}
 .exh h3{font-size:17px}
-.kcal{font:600 12px 'Space Grotesk',sans-serif;color:var(--lime);background:rgba(201,242,63,.12);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.kcal{font:400 13px 'Patefon Light',Inter,sans-serif;color:var(--lime);background:rgba(201,242,63,.12);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .tgt{color:var(--mute);font-size:13px;margin-top:5px;padding:0 4px}
 .hint{margin:10px 0 6px;font-size:13px;padding:11px 13px;border-radius:14px;background:var(--card2);color:var(--mute)}
 .hint.up{background:rgba(201,242,63,.1);color:var(--lime)}
 .sw{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-radius:18px;background:var(--field);border:1px solid var(--line)}
-.sw .swt{font:700 21px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;min-width:66px;text-align:center}
-.sw .swb{flex:1;min-height:42px;border-radius:14px;background:var(--lime);color:#15200A;font-weight:700;font-size:15px}
+.sw .swt{font:400 23px 'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+.sw .swb{flex:1;min-height:42px;border-radius:14px;background:var(--lime);color:#15200A;font-weight:600;font-size:15px}
 .sw .swr{min-width:46px;min-height:42px;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font-size:17px;padding:0}
 .sw.run .swt{color:var(--lime)}
 .sw.run .swb{background:var(--coral);color:#2A0E06}
 .set{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin-top:8px}
 .set>span{color:var(--mute);font-weight:600;text-align:center;font-size:13px}
 .set label{display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:0 12px}
-.set input{width:100%;border:0;background:transparent;font-size:17px;padding:10px 0;outline:none;font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.set input{width:100%;border:0;background:transparent;font-size:18px;padding:10px 0;outline:none;font-family:'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums}
 .set label em{font-style:normal;font-size:12px;color:var(--mute)}
 .ok{background:var(--field);border:1px solid var(--line);font-size:18px;padding:0;border-radius:14px;color:var(--lime);min-height:44px}
 .set.done .ok{background:var(--lime);border-color:transparent;color:#15200A}
@@ -152,11 +154,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .ex.done.open .media,.ex.done.open .tgt,.ex.done.open .hint,.ex.done.open .sw,.ex.done.open .sets,.ex.done.open .exf{display:revert}
 .ex.done.open .sets{display:block}
 .ex.done.open .summ{display:flex}
-.badge{font:600 11px 'Space Grotesk',sans-serif;color:#15200A;background:var(--lime);border-radius:999px;padding:4px 9px}
+.badge{font:400 12px 'Patefon Light',Inter,sans-serif;color:#15200A;background:var(--lime);border-radius:999px;padding:4px 9px}
 
 .fin{display:flex;gap:12px;align-items:center;padding:15px 16px;margin:14px 0;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .fin input{width:24px;height:24px;accent-color:var(--lime);flex:none}
-.go{width:100%;background:var(--lime);color:#15200A;font:700 17px 'Space Grotesk',sans-serif;min-height:58px;margin:6px 0;border-radius:999px}
+.go{width:100%;background:var(--lime);color:#15200A;font:400 19px 'Patefon Light',Inter,sans-serif;min-height:58px;margin:6px 0;border-radius:999px;letter-spacing:.01em}
 .ghost{color:var(--mute);width:100%;font-size:13px}
 
 /* история */
@@ -176,7 +178,7 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
 .bars{margin-top:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .bar{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:13px;color:var(--mute)}
 .bar>div{background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
-.bar i{display:block;background:rgba(201,242,63,.35);color:var(--ink);font-style:normal;font-weight:600;padding:6px 10px;white-space:nowrap;border-radius:10px;min-width:fit-content;font-family:'Space Grotesk',sans-serif}
+.bar i{display:block;background:rgba(201,242,63,.35);color:var(--ink);font-style:normal;font-weight:400;padding:6px 10px;white-space:nowrap;border-radius:10px;min-width:fit-content;font-family:'Patefon Light',Inter,sans-serif}
 .bar.best i{background:var(--lime);color:#15200A}
 .pnote{color:var(--mute);font-size:13px;margin-top:10px}
 
@@ -190,7 +192,7 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
 .sub{font-size:16px;margin:20px 0 8px}
 .steps{display:grid;gap:8px}
 .steps div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
-.steps b{color:var(--lime);font-family:'Space Grotesk',sans-serif}
+.steps b{color:var(--lime);font-family:'Patefon Light',Inter,sans-serif;font-weight:400}
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .cfg label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
 .cfg input,.cfg select{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;width:100%}
@@ -200,14 +202,14 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
 .dock>*{pointer-events:auto;max-width:696px;margin:0 auto}
 #timer{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:22px;margin-bottom:8px;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 #tbar{position:absolute;left:0;bottom:0;height:3px;background:var(--lime);width:0;transition:width 1s linear}
-#tclock{font:700 23px 'Space Grotesk',sans-serif;min-width:60px;font-variant-numeric:tabular-nums}
+#tclock{font:400 25px 'Patefon Light',Inter,sans-serif;min-width:62px;font-variant-numeric:tabular-nums}
 #tclock.end{color:var(--coral)}
 #tlbl{font-size:11px;color:var(--mute);margin-right:auto;line-height:1.2;max-width:104px}
 #timer button{background:var(--field);border:1px solid var(--line);padding:0 8px;min-width:42px;font-size:13px;font-weight:600;border-radius:14px;min-height:40px}
 nav.bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
 nav.bn button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mute);min-height:54px;padding:4px 0;border-radius:20px}
 nav.bn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weight:700}
+nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weight:600}
 #toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--lime);color:#15200A;padding:11px 18px;border-radius:999px;font-weight:600;display:none;z-index:9;max-width:90vw;box-shadow:var(--sh);font-size:14px}
 @media(max-width:560px){#tlbl{display:none}#tclock{margin-right:auto}}
 </style>
@@ -379,7 +381,7 @@ const MET={legpress:5.5,bench:5,latpd:5,ohp:5,rdl:6,facepull:3.5,plank:3.3,pallo
  goblet:5.5,pullup:8,incl:5,crow:5,lunge:6,curl:3.5,tri:3.5};
 const MET_REST=1.6;
 const P={
- A:{t:'Тренировка А',dur:'≈50 мин',finK:{met:10,min:6},fin:'Финиш: 6 мин скакалки — 30 сек прыжки / 30 сек шаг на месте. Без скакалки: шаги на месте с высоким коленом',ex:[
+ A:{t:'Тренировка А',dur:'50 минут',finK:{met:10,min:6},fin:'Финиш: 6 мин скакалки — 30 сек прыжки / 30 сек шаг на месте. Без скакалки: шаги на месте с высоким коленом',ex:[
   {id:'legpress',sw:[{k:.70,step:5,lbl:'на каретке'}],n:'Жим ногами в тренажёре',s:3,lo:10,hi:12,rest:90,q:'leg press proper form'},
   {id:'bench',sw:[{k:.50,step:2.5,lbl:'штанга'},{k:.20,each:1,step:2,lbl:'гантели'}],n:'Жим штанги или гантелей лёжа',s:3,lo:8,hi:10,rest:15,q:'bench press proper form',ss:'1-е в суперсете с тягой верхнего блока — переходите сразу'},
   {id:'latpd',sw:[{k:.50,step:2.5,lbl:'стек'}],n:'Тяга верхнего блока к груди',s:3,lo:10,hi:12,rest:75,q:'lat pulldown proper form',ss:'2-е в суперсете — после него отдых'},
@@ -388,7 +390,7 @@ const P={
   {id:'facepull',sw:[{k:.20,step:2.5,lbl:'стек'}],n:'Тяга каната к лицу (face pull)',s:3,lo:15,hi:15,rest:15,q:'cable face pull form',ss:'1-е в суперсете с планкой'},
   {id:'plank',sw:{txt:'45 сек в подходе, без веса'},n:'Планка',s:3,lo:45,hi:45,rest:60,u:'сек',bw:1,q:'plank proper form',ss:'2-е в суперсете — после него отдых'},
   {id:'pallof',sw:[{k:.15,step:2.5,lbl:'стек'}],n:'Pallof press (кор против скручивания)',s:3,lo:12,hi:12,rest:45,q:'pallof press form',note:'повторы на каждую сторону'}]},
- B:{t:'Тренировка Б',dur:'≈50 мин',finK:{met:7,min:7},fin:'Финиш: поп-апы с пола как на доске 3×8, затем 4 мин скакалки',ex:[
+ B:{t:'Тренировка Б',dur:'50 минут',finK:{met:7,min:7},fin:'Финиш: поп-апы с пола как на доске 3×8, затем 4 мин скакалки',ex:[
   {id:'goblet',sw:[{k:.22,step:2,lbl:'одна гантель'}],n:'Гоблет-присед или хакк-присед',s:3,lo:10,hi:12,rest:90,q:'goblet squat form'},
   {id:'pullup',sw:{txt:'гравитрон с компенсацией 35–45% веса; своим весом — 3×5'},n:'Подтягивания (или гравитрон)',s:3,lo:6,hi:10,rest:15,bw:1,wl:'доп. кг',q:'pull up proper form',ss:'1-е в суперсете с жимом на наклонной'},
   {id:'incl',sw:[{k:.16,each:1,step:2,lbl:'гантели'}],n:'Жим гантелей на наклонной скамье',s:3,lo:10,hi:12,rest:75,q:'incline dumbbell press form',ss:'2-е в суперсете — после него отдых'},
@@ -509,7 +511,7 @@ function allDone(id){const rs=draft.rows[id]||[];return rs.length>0&&rs.every(r=
 function renderTrain(){
  document.querySelectorAll('#daysw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===draft.day));
  const wk=week();const day=P[draft.day];
- $('#warm').innerHTML=`<b>${day.t} · ${day.dur}</b><br>Разминка 8–10 мин: 3–5 мин скакалки или быстрой ходьбы на месте, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.`;
+ $('#warm').innerHTML=`<b>${day.t} — ${day.dur}</b><br>Разминка 8–10 мин: 3–5 мин скакалки или быстрой ходьбы на месте, махи и вращения руками, круги тазом, 10 приседаний без веса. Вода рядом.`;
  $('#exlist').innerHTML=day.ex.map((e,i)=>{
   const a=advise(e,wk);const rows=draft.rows[e.id]||[];const u=e.u||'повт';
   const rng=e.lo===e.hi?e.hi:e.lo+'–'+e.hi;
