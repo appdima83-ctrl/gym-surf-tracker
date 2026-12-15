@@ -31,6 +31,11 @@
 --blur:saturate(140%) blur(16px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+/* У Patefon Light одно начертание. Жирность браузером подделывается грубо,
+   поэтому подтолщаем контур обводкой того же цвета — заметно, но аккуратно. */
+h1,h2,h3,.num,.ring b,.kv b,.unsaved b,.tile b,.warm b,.kcal,.sw .swt,
+.set input,.badge,.go,.bar i,.steps b,#tclock{
+ -webkit-text-stroke:.4px currentColor;paint-order:stroke fill}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;color:var(--ink);
  background:
@@ -39,7 +44,7 @@ body{margin:0;min-height:100vh;color:var(--ink);
   radial-gradient(60% 40% at 50% 100%,rgba(255,126,95,.06),transparent 60%),
   var(--bg);
  background-attachment:fixed;
- font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;
+ font:500 16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;
  padding-bottom:calc(168px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Patefon Light',Inter,sans-serif;line-height:1.08;margin:0;font-weight:400;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}
