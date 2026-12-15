@@ -100,18 +100,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .warm b{color:var(--lime);font-family:'Space Grotesk',sans-serif;font-size:15px}
 
 .ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:14px 0;transition:opacity .25s}
-.media{position:relative;border-radius:18px;overflow:hidden;background:var(--card2);aspect-ratio:4/3;max-height:240px;margin-bottom:12px}
-.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#EFF1EC}
-.media .fig{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .2s;
- background:linear-gradient(160deg,#1A2016 0%,#161814 60%,#201C18 100%);
- --fig:#EAF4F1;--fig2:#6E7A68;--eq:#58604F}
-.media.sch img{opacity:0}.media.sch .fig{opacity:1}
-.fig line{stroke-linecap:round}
-.fig .b{stroke:var(--fig);stroke-width:6}.fig .t{stroke:var(--fig);stroke-width:8.5}.fig .bk{stroke:var(--fig2);stroke-width:5.5}
-.fig .eq{stroke:var(--eq);stroke-width:2.6}.fig .eqw{stroke:var(--eq);stroke-width:4.5}.fig .cb{stroke:var(--eq);stroke-width:1.2}
-.fig .eqf{fill:var(--eq)}.fig .w{fill:var(--lime)}.fig .hd{fill:var(--fig)}.fig .gr{stroke:rgba(255,255,255,.1);stroke-width:2}
-.swap{position:absolute;right:8px;bottom:8px;min-height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;
- background:rgba(11,12,11,.74);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;max-height:230px;margin-bottom:12px;
+ background:radial-gradient(120% 90% at 50% 18%,#232A1E 0%,#171A15 58%,#121410 100%);border:1px solid var(--line)}
+.media .fig{position:absolute;inset:0;width:100%;height:100%;
+ --fig:#F0F5EA;--fig2:#6B7564;--eq:#525B49}
+.fig line{stroke-linecap:round;stroke-linejoin:round}
+.fig .tz{fill:var(--fig)}
+.fig .nk{stroke:var(--fig);stroke-width:4.6}
+.fig .lg{stroke:var(--fig);stroke-width:7}
+.fig .lg2{stroke:var(--fig);stroke-width:5.6}
+.fig .ft{stroke:var(--fig);stroke-width:4.2}
+.fig .ar{stroke:var(--fig);stroke-width:5.6}
+.fig .ar2{stroke:var(--fig);stroke-width:4.6}
+.fig .bk{stroke:var(--fig2);stroke-width:5.6}
+.fig .jt{fill:var(--fig)}.fig .jtb{fill:var(--fig2)}
+.fig .sh{fill:rgba(0,0,0,.34)}
+.fig .eq{stroke:var(--eq);stroke-width:2.8}.fig .eqw{stroke:var(--eq);stroke-width:4.8}.fig .cb{stroke:var(--eq);stroke-width:1.3}
+.fig .eqf{fill:var(--eq)}.fig .w{fill:var(--lime)}.fig .hd{fill:var(--fig)}
+.fig .gr{stroke:rgba(255,255,255,.12);stroke-width:2}
 .exh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px}
 .exh h3{font-size:17px}
 .kcal{font:600 12px 'Space Grotesk',sans-serif;color:var(--lime);background:rgba(201,242,63,.12);border-radius:999px;padding:5px 10px;white-space:nowrap}
@@ -188,8 +194,6 @@ select{font-size:16px;width:100%;min-height:52px;border-radius:18px;border:1px s
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .cfg label{display:grid;gap:4px;font-size:12px;color:var(--mute)}
 .cfg input,.cfg select{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;width:100%}
-.credits{font-size:12px;color:var(--mute);line-height:1.5}
-.credits a{color:var(--mute)}
 
 /* док */
 .dock{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));z-index:5;pointer-events:none}
@@ -350,8 +354,6 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
   <li>Это оценка с погрешностью порядка 20–30%. Для отслеживания динамики годится, для точного учёта питания — нет.</li>
  </ul></div>
 
- <h2 class="sub">Фотографии упражнений</h2>
- <div class="box"><p class="credits" id="credits"></p></div>
 </div></section>
 </main>
 
@@ -373,19 +375,6 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
 
 <script>
 {
-const IMG={legpress:'img/legpress.webp',bench:'img/bench.png',latpd:'img/latpd.jpg',rdl:'img/rdl.webp',
- ohp:'img/ohp.png',facepull:'img/facepull.webp',plank:'img/plank.png',pallof:'img/pallof.png',
- goblet:'img/goblet.jpg',pullup:'img/pullup.jpg',incl:'img/incl.png',crow:'img/crow.jpg',
- lunge:'img/lunge.png',curl:'img/curl.png',tri:'img/tri.png'};
-const CREDITS=[
- ['legpress','Leg Press','',371,'CC BY-SA 4.0'],['bench','Bench Press','Everkinetic',73,'CC BY-SA 3.0'],
- ['latpd','Close-grip Lat Pull Down','Franpol',158,'CC BY-SA 4.0'],['rdl','Dumbbell Romanian Deadlift','AlucardEvil40',1652,'CC BY-SA 4.0'],
- ['ohp','Shoulder Press, Dumbbells','Everkinetic',567,'CC BY-SA 3.0'],['facepull','Dumbbell Bent Over Face Pull','AlucardEvil40',1639,'CC BY-SA 4.0'],
- ['plank','Plank','utkb',458,'CC BY-SA 4.0'],['pallof','Pallof Press','',1194,'CC BY-SA 4.0'],
- ['goblet','Dumbbell Goblet Squat','philip',203,'CC BY-SA 4.0'],['pullup','Pull-ups','Imobard',475,'CC BY-SA 4.0'],
- ['incl','Incline Bench Press - Dumbbell','Everkinetic',537,'CC BY-SA 3.0'],['crow','Seated Cable Row','Franpol',1117,'CC BY-SA 4.0'],
- ['lunge','Dumbbell Lunges Walking','Everkinetic',206,'CC BY-SA 3.0'],['curl','Biceps Curls With Dumbbell','Everkinetic',92,'CC BY-SA 3.0'],
- ['tri','Tricep Pushdown on Cable','',805,'CC BY-SA 4.0']];
 const MET={legpress:5.5,bench:5,latpd:5,ohp:5,rdl:6,facepull:3.5,plank:3.3,pallof:3,
  goblet:5.5,pullup:8,incl:5,crow:5,lunge:6,curl:3.5,tri:3.5};
 const MET_REST=1.6;
@@ -524,12 +513,9 @@ function renderTrain(){
  $('#exlist').innerHTML=day.ex.map((e,i)=>{
   const a=advise(e,wk);const rows=draft.rows[e.id]||[];const u=e.u||'повт';
   const rng=e.lo===e.hi?e.hi:e.lo+'–'+e.hi;
-  const img=IMG[e.id];
   return `<article class="ex${allDone(e.id)?' done':''}${draft.open[e.id]?' open':''}" data-id="${e.id}">
    <div class="media">
-    ${img?`<img src="${img}" alt="Техника: ${e.n}" loading="lazy" decoding="async">`:''}
     <svg class="fig" viewBox="0 -6 120 92" data-f="${e.id}" role="img" aria-label="Схема движения: ${e.n}"><g></g></svg>
-    <button class="swap" type="button">Схема</button>
    </div>
    <div class="exh"><h3>${i+1}. ${e.n}</h3><span class="kcal">—</span></div>
    <div class="tgt">${rows.length} × ${rng} ${u}${e.note?' ('+e.note+')':''} · отдых ${e.rest} сек${e.ss?' · '+e.ss:''}</div>
@@ -570,8 +556,6 @@ $('#exlist').addEventListener('input',ev=>{const f=ev.target.dataset.f;if(!f)ret
 $('#exlist').addEventListener('click',ev=>{
  const card=ev.target.closest('.ex');if(!card)return;const id=card.dataset.id;
  const e=P[draft.day].ex.find(x=>x.id===id)||ALL.find(x=>x.id===id);
- if(ev.target.closest('.swap')){const m=card.querySelector('.media');
-  const on=m.classList.toggle('sch');ev.target.closest('.swap').textContent=on?'Фото':'Схема';return}
  if(ev.target.closest('.reopen')){draft.open[id]=draft.open[id]?0:1;keep();
   card.classList.toggle('open',!!draft.open[id]);
   card.querySelector('.reopen').textContent=draft.open[id]?'Свернуть':'Изменить';return}
@@ -787,11 +771,6 @@ function refreshStart(){
  renderTrain();renderDash();
  toast(fresh?'Стартовые веса пересчитаны':'Подсказки обновлены, начатые подходы не трогаю')}
 
-$('#credits').innerHTML='Фотографии техники — из открытой базы '+
- '<a href="https://wger.de" target="_blank" rel="noopener">wger.de</a>, лицензии Creative Commons BY-SA 3.0 и 4.0. '+
- 'Авторы по упражнениям: '+CREDITS.map(c=>{
-  const e=ALL.find(x=>x.id===c[0]);
-  return `${e?e.n:c[1]} — ${c[2]||'автор не указан'}, ${c[4]} (<a href="https://wger.de/en/exercise/${c[3]}/view/" target="_blank" rel="noopener">источник</a>)`}).join('; ')+'.';
 
 /* ---- навигация ---- */
 $('#nextbtn').addEventListener('click',()=>go('train'));
@@ -869,16 +848,57 @@ function fk(p){
  if(p.m1!=null){P.kn2=ad(hip,V(p.m1,19));P.ft2=ad(P.kn2,V(p.m2,19));P.to2=ad(P.ft2,V(p.m2+90,6))}
  if(p.pin){const s=p.pin==='h'?P.ha:P.ft,d=[p.px-s[0],p.py-s[1]];for(const k in P)P[k]=ad(P[k],d)}
  return P}
-function drawFig(svg,k){
- const F=FIG[svg.dataset.f];if(!F)return;const p=lerpP(F.A,F.B,k),P=fk(p),E=F.eq(P);
- let s=L([4,82],[116,82],'gr')+E.b;
- if(P.kn2)s+=L(P.hip,P.kn2,'bk')+L(P.kn2,P.ft2,'bk')+L(P.ft2,P.to2,'bk');
- s+=L(P.hip,P.kn,'b')+L(P.kn,P.ft,'b')+(p.nt?'':L(P.ft,P.to,'b'))+L(P.hip,P.nk,'t')+C(P.hd,6.2,'hd')+L(P.nk,P.el,'b')+L(P.el,P.ha,'b')+E.f;
+function drawFig(svg,k,bare){
+ const F=FIG[svg.dataset.f];if(!F)return;
+ const p=lerpP(F.A,F.B,k),P=fk(p),E=F.eq(P);
+ const J=(q,r,c)=>C(q,r,c||'jt');
+ let s='';
+ if(!bare){
+  const cx=(P.hip[0]+P.ft[0])/2;
+  s+=`<ellipse class="sh" cx="${f1(cx)}" cy="83.2" rx="18" ry="2.6"/>`;
+  s+=L([-40,82],[160,82],'gr');
+ }
+ s+=E.b;
+ if(P.kn2)s+=L(P.hip,P.kn2,'bk')+L(P.kn2,P.ft2,'bk')+L(P.ft2,P.to2,'bk')
+  +J(P.kn2,3,'jtb')+J(P.ft2,2.5,'jtb');
+ s+=L(P.hip,P.kn,'lg')+L(P.kn,P.ft,'lg2')+(p.nt?'':L(P.ft,P.to,'ft'))
+  +J(P.kn,3.1)+J(P.ft,2.6);
+ // торс сужается от плеч к тазу
+ const dT=nz(sb(P.nk,P.hip)),qT=[-dT[1],dT[0]],SW=6.6,HW=4.7;
+ const t1=ad(P.nk,mu(qT,SW)),t2=ad(P.nk,mu(qT,-SW)),t3=ad(P.hip,mu(qT,-HW)),t4=ad(P.hip,mu(qT,HW));
+ s+=`<path class="tz" d="M${f1(t1[0])},${f1(t1[1])} L${f1(t2[0])},${f1(t2[1])} L${f1(t3[0])},${f1(t3[1])} L${f1(t4[0])},${f1(t4[1])} Z"/>`
+  +J(P.nk,SW)+J(P.hip,HW);
+ const hv=nz(sb(P.hd,P.nk));
+ s+=L(P.nk,ad(P.nk,mu(hv,4.6)),'nk')+C(P.hd,7,'hd');
+ s+=L(P.nk,P.el,'ar')+L(P.el,P.ha,'ar2')+J(P.el,2.9)+J(P.ha,2.5);
+ s+=E.f;
  svg.firstChild.innerHTML=s}
+
+/* Вписываем рисунок в кадр: замеряем крайние позы и один раз задаём сдвиг
+   и масштаб группе. Само движение при этом не меняется. */
+function fitFig(svg){
+ const g=svg.firstChild;if(!g)return;
+ g.removeAttribute('transform');
+ let b0,b1;
+ try{drawFig(svg,0,1);b0=g.getBBox();drawFig(svg,1,1);b1=g.getBBox()}catch(e){return}
+ if(!b0||!b1||!b0.width||!b1.width)return;
+ const x0=Math.min(b0.x,b1.x),y0=Math.min(b0.y,b1.y);
+ const x1=Math.max(b0.x+b0.width,b1.x+b1.width),y1=Math.max(b0.y+b0.height,b1.y+b1.height);
+ const w=x1-x0,h=y1-y0;if(!(w>0&&h>0))return;
+ const VX=0,VY=-6,VW=120,VH=92,pad=9;
+ const sc=Math.min((VW-pad*2)/w,(VH-pad*2)/h,1.3);
+ const tx=VX+VW/2-(x0+w/2)*sc,ty=VY+VH/2-(y0+h/2)*sc;
+ g.setAttribute('transform',`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${sc.toFixed(3)})`);
+}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen=new Set();
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target))):null;
-function bindFigs(){if(io){io.disconnect();seen.clear()}document.querySelectorAll('.fig').forEach(f=>{drawFig(f,still?1:0);if(io)io.observe(f);else seen.add(f)})}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{
+ if(!x.isIntersecting){seen.delete(x.target);return}
+ if(!x.target.dataset.fit){fitFig(x.target);x.target.dataset.fit='1';drawFig(x.target,still?1:0)}
+ seen.add(x.target)})):null;
+function bindFigs(){if(io){io.disconnect();seen.clear()}
+ document.querySelectorAll('.fig').forEach(f=>{drawFig(f,still?1:0);
+  if(io)io.observe(f);else{fitFig(f);seen.add(f)}})}
 let lastT=0;
 function loop(ts){if(ts-lastT>33){lastT=ts;const ph=(ts%2800)/2800;const k=ph<.42?(1-Math.cos(ph/.42*Math.PI))/2:ph<.5?1:ph<.92?(1+Math.cos((ph-.5)/.42*Math.PI))/2:0;seen.forEach(f=>drawFig(f,k))}requestAnimationFrame(loop)}
 if(!still)requestAnimationFrame(loop);

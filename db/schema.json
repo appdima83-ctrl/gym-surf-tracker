@@ -78,10 +78,5 @@
     "gym.bw": "body weight in kg, 35-200, default 78 — starting weights are computed from it",
     "gym.lvl": "0 beginner, 1 returning after a break (default), 2 training regularly; multiplies starting weights by 0.8 / 1.0 / 1.2",
     "gym.weights": "list of body measurements {id: timestamp ms, w: kg, waist: cm or 0}; one entry per day, a new entry for the same day replaces the previous one"
-  },
-  "images": {
-    "source": "https://wger.de",
-    "license": "CC BY-SA 3.0 and 4.0",
-    "note": "downloaded into img/, authors and per-exercise licenses are listed in the app under Памятка"
   }
 }
