@@ -71,6 +71,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .kv li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .kv li span{opacity:.72}
 .kv b{font-family:'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.unsaved{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border-color:rgba(201,242,63,.4)}
+.unsaved div{flex:1;min-width:0}
+.unsaved b{font-family:'Patefon Light',Inter,sans-serif;font-weight:400;font-size:15px;display:block}
+.unsaved p{margin:3px 0 0;font-size:12px;color:var(--mute)}
+.unsaved button{background:var(--lime);color:#15200A;font-weight:600;font-size:13px;min-height:40px;border-radius:14px;padding:0 14px;flex:none}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .tile{padding:14px;border-radius:20px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:var(--hl)}
 .tile b{display:block;font:400 25px 'Patefon Light',Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -79,13 +84,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 
 /* сетка точек */
 .dots{padding:18px}
-.heat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}
+.heat{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.dmon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:10px 0 7px 36px;font-size:10px;color:var(--mute);line-height:1}
+.dmon span{text-align:center;white-space:nowrap}
+.dleg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--mute)}
+.dsc{display:flex;align-items:center;gap:5px}
+.dsc i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.055)}
+.dsc i.l1{background:rgba(201,242,63,.3)}.dsc i.l2{background:rgba(201,242,63,.62)}.dsc i.l3{background:var(--lime)}
 .dgrid{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
-.dgrid i{width:14px;height:14px;justify-self:center;border-radius:50%;background:rgba(255,255,255,.07)}
+.dgrid i{width:14px;height:14px;justify-self:center;border-radius:50%;background:rgba(255,255,255,.055)}
 .dgrid i.l1{background:rgba(201,242,63,.3)}
 .dgrid i.l2{background:rgba(201,242,63,.62)}
 .dgrid i.l3{background:var(--lime)}
-.dgrid i.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lime)}
+.dgrid i.today{box-shadow:0 0 0 2px rgba(201,242,63,.55)}
+.dgrid i.l1,.dgrid i.l2,.dgrid i.l3{box-shadow:0 0 10px rgba(201,242,63,.25)}
 .dlbl{display:grid;grid-template-rows:repeat(7,14px);gap:5px;font-size:10px;color:var(--mute);line-height:1}
 .dlbl span{display:flex;align-items:center;justify-content:flex-end;height:14px}
 
@@ -140,6 +152,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .exh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px}
 .exh h3{font-size:17px}
 .kcal{font:400 13px 'Patefon Light',Inter,sans-serif;color:var(--lime);background:rgba(201,242,63,.12);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.kcal.est{color:var(--mute);background:rgba(255,255,255,.05)}
+.kv b small{font-size:12px;opacity:.6;font-weight:400}
 .tgt{color:var(--mute);font-size:13px;margin-top:5px;padding:0 4px}
 .hint{margin:10px 0 6px;font-size:13px;padding:11px 13px;border-radius:14px;background:var(--card2);color:var(--mute)}
 .hint.up{background:rgba(201,242,63,.1);color:var(--lime)}
@@ -258,6 +272,7 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
   </ul>
  </div>
 
+ <div class="card unsaved" id="unsaved" hidden></div>
  <p class="pnote" id="sync">Данные сохраняются на этом устройстве</p>
 
  <div class="tiles">
@@ -268,9 +283,14 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
 
  <h2 class="sec">Активность <small>последние 12 недель</small></h2>
  <div class="card dots">
+  <div class="dmon" id="dmon"></div>
   <div class="heat">
    <div class="dlbl"><span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span></div>
    <div class="dgrid" id="dgrid"></div>
+  </div>
+  <div class="dleg">
+   <span id="dsum"></span>
+   <span class="dsc">реже <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> тяжелее</span>
   </div>
  </div>
 
@@ -373,7 +393,7 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
  <h2 class="sub">Откуда калории</h2>
  <div class="box"><ul>
   <li>Расход считается по формуле MET: интенсивность упражнения × ваш вес × время. Время берётся с секундомера упражнения, а если вы его не включали — оценивается по числу подходов и повторов.</li>
-  <li>Отдых между подходами тоже учитывается, но с низким коэффициентом.</li>
+  <li>Отдых между подходами учитывается с коэффициентом 2,8: пульс между подходами остаётся повышенным, это не покой. В сумме за тренировку выходит около 4 MET — обычный диапазон для силовой работы.</li>
   <li>Это оценка с погрешностью порядка 20–30%. Для отслеживания динамики годится, для точного учёта питания — нет.</li>
  </ul></div>
 
@@ -400,7 +420,7 @@ nav.bn button[aria-selected=true]{color:#15200A;background:var(--lime);font-weig
 {
 const MET={legpress:5.5,bench:5,latpd:5,ohp:5,rdl:6,facepull:3.5,plank:3.3,pallof:3,
  goblet:5.5,pullup:8,incl:5,crow:5,lunge:6,curl:3.5,tri:3.5};
-const MET_REST=1.6;
+const MET_REST=2.8;
 const P={
  A:{t:'Тренировка А',dur:'50 минут',finK:{met:10,min:6},fin:'Финиш: 6 мин скакалки — 30 сек прыжки / 30 сек шаг на месте. Без скакалки: шаги на месте с высоким коленом',ex:[
   {id:'legpress',sw:[{k:.70,step:5,lbl:'на каретке'}],n:'Жим ногами в тренажёре',s:3,lo:10,hi:12,rest:90,q:'leg press proper form'},
@@ -519,12 +539,24 @@ function kcalSession(s){
  if(s.fin){const f=day.finK;k+=f.met*bodyW()*f.min/60}
  return k;
 }
+function kcalPlanned(e){
+ const rows=(draft.rows[e.id]||[]).map(()=>({d:1}));
+ return kcalEx(e,rows,0);
+}
 function updKcal(){
  document.querySelectorAll('.ex').forEach(c=>{const id=c.dataset.id;
   const e=P[draft.day].ex.find(x=>x.id===id);if(!e)return;
-  const v=Math.round(kcalEx(e,draft.rows[id],swSec(id)));
-  const el=c.querySelector('.kcal');if(el)el.textContent=v?v+' ккал':'—'});
- $('#kcalnow').textContent=Math.round(kcalDraft())+' ккал';
+  const el=c.querySelector('.kcal');if(!el)return;
+  const v=kcalEx(e,draft.rows[id],swSec(id));
+  if(v>0){el.textContent=Math.round(v)+' ккал';el.classList.remove('est');
+   el.title='Сожжено по отмеченным подходам'}
+  else{el.textContent='~'+Math.round(kcalPlanned(e))+' ккал';el.classList.add('est');
+   el.title='Прогноз: столько выйдет, если сделать все подходы'}});
+ const now=Math.round(kcalDraft());
+ let plan=0;for(const e of P[draft.day].ex)plan+=kcalPlanned(e);
+ const f=P[draft.day].finK;plan+=f.met*bodyW()*f.min/60;
+ plan=Math.round(plan);
+ $('#kcalnow').innerHTML=now+' ккал'+(plan>now?` <small>из ~${plan}</small>`:'');
 }
 
 /* ---- тренировка ---- */
@@ -610,7 +642,7 @@ $('#daysw').addEventListener('click',ev=>{const b=ev.target.closest('button');if
 $('#reset').addEventListener('click',ev=>{if(!confirmTap(ev.target,'Нажмите ещё раз, чтобы очистить'))return;
  draft=newDraft(draft.day);keep();renderTrain()});
 
-$('#save').addEventListener('click',()=>{
+function saveSession(){
  const ex={};const dur={};let n=0;
  for(const e of P[draft.day].ex){
   const rs=(draft.rows[e.id]||[]).filter(r=>r.d&&+r.r>0).map(r=>({w:+r.w||0,r:+r.r}));
@@ -623,7 +655,9 @@ $('#save').addEventListener('click',()=>{
  sessions.push(s);sortS();LS.set('gym.sessions',sessions);push(s);
  draft=newDraft(nextDay());keep();renderAll();
  toast(`Сохранено: ${n} подходов, ${kcal} ккал`);scrollTo(0,0);
-});
+}
+$('#save').addEventListener('click',saveSession);
+$('#unsaved').addEventListener('click',ev=>{if(ev.target.closest('button'))saveSession()});
 function push(s){if(!col)return;const c={...s};delete c.pending;
  col.doc(s.id).set(c).then(()=>{delete s.pending;LS.set('gym.sessions',sessions)}).catch(()=>{})}
 
@@ -640,6 +674,11 @@ function renderDash(){
  $('#k7').textContent=Math.round(last7.reduce((a,s)=>a+kcalSession(s),0));
  $('#w7').textContent=last7.length;$('#w7l').textContent=plural(last7.length,TRN)+' за 7 дней';
  $('#vol7').textContent=Math.round(last7.reduce((a,s)=>a+vol(s),0)).toLocaleString('ru-RU');
+ let open=0;for(const e of P[draft.day].ex)for(const r of draft.rows[e.id]||[])if(r.d)open++;
+ const ub=$('#unsaved');
+ if(open){ub.hidden=false;
+  ub.innerHTML=`<div><b>Незавершённая тренировка</b><p>${P[draft.day].t}: отмечено ${open} ${plural(open,['подход','подхода','подходов'])}. Пока не сохранена — в историю и статистику не попадёт.</p></div><button type="button">Сохранить</button>`}
+ else ub.hidden=true;
  renderDots();renderWeight();renderProg();updProg();updKcal();
  $('#sub').textContent=sessions.length?`Следующая — ${P[draft.day].t}`:'Первая тренировка впереди';
 }
@@ -650,14 +689,23 @@ function renderDots(){
  const lastMon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);
  const start=new Date(lastMon.getFullYear(),lastMon.getMonth(),lastMon.getDate()-7*11);
  const todayK=dayKey(Date.now());
- let html='';
- for(let wI=0;wI<12;wI++)for(let dI=0;dI<7;dI++){
-  const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wI*7+dI);
-  const k=dayKey(+d);const v=byDay[k]||0;
-  const lvl=v>=400?'l3':v>=200?'l2':v>0?'l1':'';
-  html+=`<i class="${lvl}${k===todayK?' today':''}" title="${d.toLocaleDateString('ru-RU')}${v?' · '+Math.round(v)+' ккал':''}"></i>`;
+ const MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+ let html='',mon='',days=0,prevM=-1;
+ for(let wI=0;wI<12;wI++){
+  const first=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wI*7);
+  const m=first.getMonth();
+  mon+=`<span>${m!==prevM?MON[m]:''}</span>`;prevM=m;
+  for(let dI=0;dI<7;dI++){
+   const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wI*7+dI);
+   const k=dayKey(+d);const v=byDay[k]||0;if(v)days++;
+   const lvl=v>=400?'l3':v>=200?'l2':v>0?'l1':'';
+   const when=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+   html+=`<i class="${lvl}${k===todayK?' today':''}" title="${when}${v?' — '+Math.round(v)+' ккал':' — без тренировки'}"></i>`;
+  }
  }
  $('#dgrid').innerHTML=html;
+ $('#dmon').innerHTML=mon;
+ $('#dsum').textContent=days?`${days} ${plural(days,TRN)} за 12 недель`:'За 12 недель тренировок пока нет';
 }
 function renderWeight(){
  const el=$('#wchart');
